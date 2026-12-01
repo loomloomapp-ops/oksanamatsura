@@ -458,7 +458,7 @@ export function ContactPage({ locale, c }: P) {
         <div className="split split--media-left">
           <div className="split__head">
             <p className="t-label eyebrow enter">{p.eyebrow}</p>
-            <h1 className="t-h1-page enter mt-4">{p.title}</h1>
+            <h1 className="t-h1-page enter mt-4"><Words text={p.title} /></h1>
           </div>
           <div className="split__media">
             <ImageWrapper image={p.image} priority fallback={<AddressPanel city={SITE.city} street={SITE.street} />} sizes="(max-width: 1023px) 100vw, 46vw" className="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[640px]" />

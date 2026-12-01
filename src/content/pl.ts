@@ -165,7 +165,7 @@ export const pl: SiteContent = {
   home: {
     hero: {
       eyebrow: 'Kredyty hipoteczne w całej Polsce',
-      title: 'Wszystkie rodzaje kredytów, kredyt hipoteczny, nieruchomości i ubezpieczenia',
+      title: 'Wszystkie rodzaje kredytów, kredyt hipoteczny, nieruchomości i *ubezpieczenia*',
       lead: 'Pomożemy uzyskać najkorzystniejsze dla Ciebie warunki kredytowania, dobrać nieruchomość i przejść cały proces zakupu — od pierwszej konsultacji po odbiór kluczy',
       experience: '9 lat doświadczenia w kredytach · 1000+ zadowolonych klientów',
       caption: 'Oksana Matsura',
@@ -371,7 +371,7 @@ export const pl: SiteContent = {
   pages: {
     credits: {
       eyebrow: 'Kredyty',
-      title: 'Kredyty w Polsce — dobór banku i pełne wsparcie w uzyskaniu kredytu',
+      title: 'Kredyty w Polsce — dobór banku i *pełne wsparcie* w uzyskaniu kredytu',
       lead: 'Sprawdzimy Twoje możliwości kredytowe, porównamy oferty banków i pomożemy wybrać finansowanie dopasowane do Twoich potrzeb.',
       facts: ['9 lat doświadczenia', 'Zespół 5 ekspertów kredytowych', 'Działamy w całej Polsce'],
       image: { alt: 'Zdjęcie do strony „Kredyty”' },
@@ -384,7 +384,7 @@ export const pl: SiteContent = {
     services: {
       mortgage: {
         eyebrow: 'Kredyty',
-        title: 'Kredyt hipoteczny w Polsce — od sprawdzenia możliwości po odbiór kluczy',
+        title: 'Kredyt hipoteczny w Polsce — od sprawdzenia możliwości po *odbiór kluczy*',
         lead: 'Planujesz kupić mieszkanie lub dom w Polsce? Zacznij od poznania swoich możliwości finansowych.',
         more: [
           'Sprawdzimy, na jaką kwotę kredytu hipotecznego możesz liczyć, porównamy oferty banków i poprowadzimy Cię przez proces uzyskania kredytu.',
@@ -414,7 +414,7 @@ export const pl: SiteContent = {
       },
       refinancing: {
         eyebrow: 'Kredyty',
-        title: 'Refinansowanie kredytu hipotecznego — sprawdź, czy możesz zaoszczędzić',
+        title: 'Refinansowanie kredytu hipotecznego — sprawdź, czy możesz *zaoszczędzić*',
         lead: 'Masz już kredyt hipoteczny? Sprawdzimy, czy można obniżyć oprocentowanie, miesięczną ratę lub skrócić okres spłaty.',
         more: ['Porównamy Twój obecny kredyt z dostępnymi ofertami banków i obliczymy możliwą korzyść finansową.'],
         about: {
@@ -456,7 +456,7 @@ export const pl: SiteContent = {
       },
       noDeposit: {
         eyebrow: 'Kredyty',
-        title: 'Kredyt hipoteczny bez wkładu własnego w Polsce — Rodzinny Kredyt Mieszkaniowy',
+        title: 'Kredyt hipoteczny bez wkładu własnego w Polsce — *Rodzinny Kredyt Mieszkaniowy*',
         lead: 'Masz stabilny dochód, ale nie udało Ci się odłożyć środków na wkład własny?',
         more: [
           'Program Rodzinny Kredyt Mieszkaniowy pozwala kupić mieszkanie lub dom w Polsce bez standardowego wkładu własnego dzięki gwarancji BGK.',
@@ -520,7 +520,7 @@ export const pl: SiteContent = {
       },
       cash: {
         eyebrow: 'Kredyty',
-        title: 'Kredyt gotówkowy w Polsce',
+        title: 'Kredyt gotówkowy *w Polsce*',
         lead: 'Potrzebujesz środków na remont, samochód lub inne plany?',
         more: ['Sprawdzimy, na jaką kwotę kredytu możesz liczyć, porównamy oferty banków i pomożemy wybrać finansowanie na korzystnych dla Ciebie warunkach.'],
         check: false,
@@ -550,7 +550,7 @@ export const pl: SiteContent = {
       },
       consolidation: {
         eyebrow: 'Kredyty',
-        title: 'Konsolidacja kredytów gotówkowych w Polsce',
+        title: 'Konsolidacja kredytów gotówkowych *w Polsce*',
         lead: 'Masz kilka kredytów i chcesz zmniejszyć miesięczne raty?',
         more: ['Sprawdzimy możliwość połączenia kredytów w jeden, porównamy oferty banków i obliczymy, jak zmieni się Twoja miesięczna rata i całkowity koszt kredytowania.'],
         check: false,
@@ -571,7 +571,7 @@ export const pl: SiteContent = {
       },
       business: {
         eyebrow: 'Kredyty',
-        title: 'Kredyt dla firm w Polsce',
+        title: 'Kredyt dla firm *w Polsce*',
         lead: 'Planujesz rozwój firmy lub potrzebujesz dodatkowych środków na bieżącą działalność?',
         more: ['Pomożemy sprawdzić możliwości finansowania dla JDG i Sp. z o.o., porównamy oferty banków i dobierzemy kredyt dopasowany do potrzeb i możliwości finansowych Twojej firmy.'],
         check: false,
@@ -616,7 +616,7 @@ export const pl: SiteContent = {
       },
       leasing: {
         eyebrow: 'Kredyty',
-        title: 'Leasing dla firm w Polsce',
+        title: 'Leasing dla firm *w Polsce*',
         lead: 'Planujesz kupić samochód, maszyny lub sprzęt dla swojej firmy?',
         more: ['Pomożemy dobrać leasing z odpowiednią opłatą wstępną, miesięczną ratą i okresem finansowania. Porównamy oferty i wyjaśnimy wszystkie koszty przed podpisaniem umowy.'],
         check: false,
@@ -669,7 +669,7 @@ export const pl: SiteContent = {
     },
     property: {
       eyebrow: 'Nieruchomości',
-      title: 'Pomożemy znaleźć mieszkanie i przejść cały proces zakupu',
+      title: 'Pomożemy znaleźć mieszkanie i przejść *cały proces zakupu*',
       lead: 'Dobór i weryfikacja nieruchomości, negocjacje i wsparcie przy transakcji — z uwzględnieniem Twojego budżetu i możliwości kredytowych',
       image: { alt: 'Zdjęcie do strony „Nieruchomości”' },
       types: { eyebrow: 'Rynki', h2: 'Z jakimi nieruchomościami pracujemy', items: [{ title: 'Rynek pierwotny' }, { title: 'Rynek wtórny' }] },
@@ -682,7 +682,7 @@ export const pl: SiteContent = {
     },
     insurance: {
       eyebrow: 'Ubezpieczenia',
-      title: 'Ubezpieczenia bez skomplikowanych pojęć',
+      title: 'Ubezpieczenia *bez skomplikowanych pojęć*',
       lead: 'Pomagamy dobrać ubezpieczenie na każdą sytuację życiową',
       image: { alt: 'Zdjęcie do strony „Ubezpieczenia”' },
       types: { eyebrow: 'Rodzaje', h2: 'Rodzaje ubezpieczeń', items: [{ title: 'Ubezpieczenie mieszkania lub domu', text: 'Dobieramy polisę z uwzględnieniem tego, co dokładnie chcesz chronić — samą nieruchomość, wykończenie, meble czy sprzęt. Na przykład, jeśli obawiasz się zalania, wyjaśnimy, jaka ochrona zadziała przy uszkodzeniu Twojego mieszkania, a jaka — gdy ucierpi mieszkanie sąsiadów. Jeśli nieruchomość jest kupiona na kredyt hipoteczny, sprawdzimy, czy polisa spełnia wymagania Twojego banku.' }, { title: 'Ubezpieczenie na życie', text: 'Jeśli od Twoich dochodów zależy rodzina albo spłacasz kredyt hipoteczny, pomożemy określić, jaka suma ubezpieczenia odpowiada Twoim potrzebom. Wyjaśnimy, komu i na jakich warunkach przysługuje wypłata. Jeśli zależy Ci na dodatkowej ochronie na wypadek poważnej choroby lub utraty zdolności do pracy, sprawdzimy, które warianty ją przewidują.' }, { title: 'Ubezpieczenie samochodu', text: 'Pomożemy dobrać polisę z uwzględnieniem tego, jak korzystasz z samochodu. Wyjaśnimy różnicę między OC — ochroną na wypadek szkód wyrządzonych innym, AC — ochroną Twojego samochodu, i Assistance — pomocą w podróży. Jeśli często jeździsz za granicę, sprawdzimy, w których krajach działa polisa i na jaką pomoc możesz liczyć w razie awarii lub wypadku.' }, { title: 'Inne rodzaje', text: null }] },
@@ -693,7 +693,7 @@ export const pl: SiteContent = {
     },
     team: {
       eyebrow: 'Nasz zespół',
-      title: 'Oksana Matsura i zespół ekspertów kredytowych',
+      title: 'Oksana Matsura i *zespół ekspertów kredytowych*',
       lead: 'Poznaj osoby, którym powierzasz swoje decyzje finansowe.',
       intro: [
         'Droga każdego eksperta naszego biura zaczęła się od własnego kredytu hipotecznego — każdy z nas przeszedł ten proces osobiście.',
@@ -710,7 +710,7 @@ export const pl: SiteContent = {
     blog: { eyebrow: 'Blog', title: 'Warto wiedzieć przed zakupem nieruchomości', lead: 'Kredyty hipoteczne, kredyty, nieruchomości i ubezpieczenia prostym językiem', image: { alt: 'Zdjęcie do bloga' } },
     contact: {
       eyebrow: 'Kontakt',
-      title: 'Umów bezpłatną konsultację',
+      title: 'Umów *bezpłatną konsultację*',
       lead: 'Nasze biuro znajduje się w Łodzi, a pracujemy na terenie całej Polski',
       image: { alt: 'Zdjęcie biura w Łodzi' },
       office: 'Biuro',

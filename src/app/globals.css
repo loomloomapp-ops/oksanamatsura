@@ -240,6 +240,11 @@
   }
 
   /* Word-by-word heading reveal. Padding keeps Ż, Ś, ą and ę inside the clipped area. */
+  /* The accent words of a heading (`*…*` in the copy): the heading face's own italic, as on the client's reference. */
+  .w-em {
+    font-style: italic;
+  }
+
   .w {
     display: inline-block;
     overflow: clip;
