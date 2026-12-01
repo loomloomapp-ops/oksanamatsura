@@ -1,19 +1,35 @@
 # Image credits
 
-Temporary architecture and interior photographs from Wikimedia Commons, all released under CC0 (no attribution required). They are used in their natural colours, resized to 1920px wide. Replace them with the client's photographs in `src/content/media.ts`.
+## Client photo shoots
 
-- `facade-rise.webp`: https://commons.wikimedia.org/wiki/File:Brown_apartment_building_(Unsplash).jpg (CC0)
-- `facade-brick.webp`: https://commons.wikimedia.org/wiki/File:Brown_Apartment_Building_(Unsplash).jpg (CC0)
-- `facade-lines.webp`: https://commons.wikimedia.org/wiki/File:Grid_of_windows_on_an_apartment_facade_in_Campomar,_Porlamar,_Venezuela.jpg (CC0)
-- `facade-white.webp`: https://commons.wikimedia.org/wiki/File:Modern_residential_facade_(Unsplash).jpg (CC0)
-- `balcony-glass.webp`: https://commons.wikimedia.org/wiki/File:Glass_balconies_(Unsplash).jpg (CC0)
-- `balcony-curve.webp`: https://commons.wikimedia.org/wiki/File:HK_YTM_Yau_Tsim_Mong_Ho_Man_Tin_Road_KMB_bus_view_residential_building_facade_June_2025_R12S_03.jpg (CC0)
-- `tenement.webp`: https://commons.wikimedia.org/wiki/File:Nizami_Street,_Baku_-_Nizami8280.jpg (CC0)
-- `interior-light.webp`: https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg (CC0)
-- `interior-window.webp`: https://commons.wikimedia.org/wiki/File:The_living_room_that_needs_houseplants.jpg (CC0)
-- `stairs-stone.webp`: https://commons.wikimedia.org/wiki/File:Stairs_Ch%C3%A2teau_de_Beynac_Dordogne_12.jpg (CC0)
-- `stairs-dark.webp`: https://commons.wikimedia.org/wiki/File:Albi-cathedral-stone-stairs-window-light.jpg (CC0)
-- `process-keys.webp`: supplied by the user on 2026-11-10 (`Assets/85374019-C052-45DA-BF90-209AEB0280AC.png`), used in the home process block; licence to be confirmed.
+Photos from the client's own shoots, supplied by the user on 2026-12-01 (`Assets/зображення нові/`), cropped and converted to WebP. The team portraits in `public/images/team/` are separate and unchanged.
+
+Credit team (`web-ahentsiia-nerukhomosti/Кредитні експерти`):
+- `credits-team.webp`: DSC06136 (credits page and home "Kredyty")
+- `mortgage-meeting.webp`: DSC05804
+- `refinancing-review.webp`: DSC06039
+- `cash-laptop.webp`: DSC05959
+
+Property agency (`web-ahentsiia-nerukhomosti/Агенція нерухомості`):
+- `property-agents.webp`: DSC06235 (property page and home "Nieruchomości")
+- `insurance-consult.webp`: DSC06915 (insurance page and home "Ubezpieczenia")
+- `family-credit.webp`: DSC06580 (Rodzinny Kredyt Mieszkaniowy)
+- `consolidation-docs.webp`: DSC06562
+- `business-signing.webp`: DSC06514
+- `leasing-folder.webp`: DSC06401
+
+Oksana Matsura (`web-oksana/gotowe`):
+- `contact-oksana.webp`: DSC07855 (contact page)
+- `article-desk.webp`: Capture One Catalog0172
+- `article-laptop.webp`: Capture One Catalog0148
+- `article-city.webp`: DSC07662
+- `article-notes.webp`: Capture One Catalog1395
+
+## Other images
+
+- `hero-interior.webp`: home hero still life.
+- `facade-white.webp`: https://commons.wikimedia.org/wiki/File:Modern_residential_facade_(Unsplash).jpg (CC0), property page, primary market.
+- `tenement.webp`: https://commons.wikimedia.org/wiki/File:Nizami_Street,_Baku_-_Nizami8280.jpg (CC0), property page, secondary market.
+- `process-keys.webp`: supplied by the user on 2026-11-10 (`Assets/85374019-C052-45DA-BF90-209AEB0280AC.png`), used in the process block; licence to be confirmed.
 - `case-ilawa.webp`, `case-new-build.webp`: supplied by the user on 2026-11-10 (`Assets/Kredyt hipoteczny dla pary z Iławy .png`, `Assets/Mieszkanie w nowym budownictwie.png`), illustrations for the two cases, not photographs of the clients' flats; licence to be confirmed.
-- `contact-office.webp`: supplied by the user on 2026-11-10 (`Assets/62B72F89-C7B0-41EE-99DF-1DADF5EAA4FB.png`), an illustration of an office with a view of Łódź, not a photo of the real office; licence to be confirmed.
-- `roof-angle.webp`: https://commons.wikimedia.org/wiki/File:White_and_red_building_(Unsplash).jpg (CC0)
+- The office illustration previously on the contact page is still in `Assets/62B72F89-C7B0-41EE-99DF-1DADF5EAA4FB.png`.

@@ -1,30 +1,36 @@
 import type { CaseId, ServiceKey } from '@/lib/routes'
 import type { ImageSlot, SiteContent } from './types'
 
+type Photo = { src: string; position: string }
+const photo = (name: string, position: string): Photo => ({ src: `/images/${name}.webp`, position })
+
 /**
  * Photographs shared by all languages. Replace a path here to change it everywhere.
- * These are temporary CC0 architecture images, see docs/image-credits.md.
- * Portraits are the client's own photos (`portraits`); the office stays empty until the client supplies it. Case images are illustrations supplied by the user.
+ * Pages, services, contact and article covers use the client's own photo shoots (the credit team, the property agency
+ * and Oksana's personal shoot), see docs/image-credits.md. `position` keeps the faces inside the wide hero banner.
+ * The home hero, the process block and the property market tiles keep their earlier images.
+ * Portraits are the client's own photos (`portraits`). Case images are illustrations supplied by the user.
  */
 export const MEDIA = {
   hero: '/images/hero-interior.webp',
-  advantages: '/images/stairs-stone.webp',
   process: '/images/process-keys.webp',
-  services: { credit: '/images/facade-rise.webp', property: '/images/interior-light.webp', insurance: '/images/roof-angle.webp' },
-  credits: '/images/facade-rise.webp',
-  property: '/images/interior-light.webp',
-  insurance: '/images/stairs-stone.webp',
+  /** Each direction shows the same photo on the home page and in its own page hero. */
+  services: {
+    credit: photo('credits-team', '50% 50%'),
+    property: photo('property-agents', '50% 40%'),
+    insurance: photo('insurance-consult', '50% 35%'),
+  },
   /** Primary market: a new-build facade; secondary market: an older tenement. */
   propertyTypes: ['/images/facade-white.webp', '/images/tenement.webp'],
   pages: {
-    mortgage: '/images/facade-lines.webp',
-    refinancing: '/images/balcony-curve.webp',
-    noDeposit: '/images/facade-white.webp',
-    cash: '/images/balcony-glass.webp',
-    consolidation: '/images/interior-window.webp',
-    business: '/images/stairs-dark.webp',
-    leasing: '/images/roof-angle.webp',
-  } satisfies Record<ServiceKey, string>,
+    mortgage: photo('mortgage-meeting', '50% 10%'),
+    refinancing: photo('refinancing-review', '50% 15%'),
+    noDeposit: photo('family-credit', '50% 22%'),
+    cash: photo('cash-laptop', '50% 25%'),
+    consolidation: photo('consolidation-docs', '50% 25%'),
+    business: photo('business-signing', '50% 20%'),
+    leasing: photo('leasing-folder', '50% 25%'),
+  } satisfies Record<ServiceKey, Photo>,
   cases: {
     ilawa: { src: '/images/case-ilawa.webp', position: '80% 60%' },
     'new-build': { src: '/images/case-new-build.webp', position: '45% 45%' },
@@ -40,31 +46,33 @@ export const MEDIA = {
     'alina-dovhan': { src: '/images/team/alina-dovhan.webp', position: '50% 26%' },
     'larysa-belkova': { src: '/images/team/larysa-belkova.webp', position: '50% 22%' },
   } as Partial<Record<string, { src: string; position: string }>>,
-  /** Contact page: an illustration of an office with a view of Łódź, supplied by the user; not the real office. */
-  contact: '/images/contact-office.webp',
-  articles: ['/images/interior-window.webp', '/images/balcony-glass.webp', '/images/facade-lines.webp', '/images/interior-light.webp'],
+  /** Contact page: Oksana in Łódź with her phone in hand. */
+  contact: photo('contact-oksana', '50% 30%'),
+  /** Article covers, in turn: Oksana at work and in the city. */
+  articles: [photo('article-desk', '50% 30%'), photo('article-laptop', '50% 30%'), photo('article-city', '50% 25%'), photo('article-notes', '50% 35%')],
 }
 
-/** Stock images are decorative, so they get an empty alt instead of the real photo's description. */
-function stock(slot: ImageSlot, src: string, position?: string) {
+/** Page photos are decorative, so they get an empty alt; the headings next to them carry the meaning. */
+function stock(slot: ImageSlot, image: string | Photo, position?: string) {
+  const { src, position: pos = position } = typeof image === 'string' ? { src: image } : image
   slot.src = src
   slot.alt = ''
-  if (position) slot.position = position
+  if (pos) slot.position = pos
 }
 
 export function applyMedia(c: SiteContent): SiteContent {
   const copy = structuredClone(c)
   stock(copy.home.hero.image, MEDIA.hero)
   for (const key of ['credit', 'property', 'insurance'] as const) stock(copy.home.services[key].image, MEDIA.services[key])
-  stock(copy.pages.credits.image, MEDIA.credits)
-  stock(copy.pages.property.image, MEDIA.property)
-  stock(copy.pages.insurance.image, MEDIA.insurance)
+  stock(copy.pages.credits.image, MEDIA.services.credit)
+  stock(copy.pages.property.image, MEDIA.services.property)
+  stock(copy.pages.insurance.image, MEDIA.services.insurance)
   for (const key of Object.keys(MEDIA.pages) as ServiceKey[]) stock(copy.pages.services[key].image, MEDIA.pages[key])
   for (const item of copy.cases) {
     const img = MEDIA.cases[item.id]
-    if (img) stock(item.image, img.src, img.position)
+    if (img) stock(item.image, img)
   }
-  stock(copy.pages.contact.image, MEDIA.contact, '92% 50%')
+  stock(copy.pages.contact.image, MEDIA.contact)
   // Real photos of real people: they keep their descriptive alt.
   for (const person of copy.people) {
     const photo = MEDIA.portraits[person.id]
