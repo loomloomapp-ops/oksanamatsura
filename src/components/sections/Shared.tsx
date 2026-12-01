@@ -14,7 +14,7 @@ import { visibleArticles, visibleFaqs } from '@/content'
 import type { Article, CaseStudy, Faq, FaqGroup, Heading, Person, SiteContent } from '@/content/types'
 import { cx } from '@/lib/cx'
 import { ctaLinks, expertConsult } from '@/lib/links'
-import { href, type Locale } from '@/lib/routes'
+import { href, SERVICE_KEYS, type Locale } from '@/lib/routes'
 import { SHOW_PENDING } from '@/lib/site'
 import { FactToggle, PersonBio } from './PersonDetails'
 import { ReviewSlider } from './ReviewSlider'
@@ -86,8 +86,6 @@ export function TeamSection({ locale, c, heading, full }: P & { heading?: Headin
             <div className="split__body reveal fdr">
               <p className="t-lead">{founder.role}{founder.experience && ` · ${founder.experience}`}</p>
               {founder.bio && <PersonBio paragraphs={founder.bio} more={c.ui.readMore} less={c.ui.readLess} className="max-w-[60ch] text-muted" />}
-              {/* The office's own approach, as stated in the home "about" block. */}
-              <blockquote className="fdr__quote">{c.home.about.paragraphs[0]}</blockquote>
               <dl className="fdr__stats">
                 {c.home.trust.map((s) => (
                   <div key={s.label} className="fdr__stat">
@@ -97,7 +95,9 @@ export function TeamSection({ locale, c, heading, full }: P & { heading?: Headin
                 ))}
               </dl>
               <ul className="flex flex-wrap gap-2">
-                {[c.ui.nav.credits, c.ui.nav.property, c.ui.nav.insurance].map((area) => <li key={area} className="tag">{area}</li>)}
+                {SERVICE_KEYS.map((key) => (
+                  <li key={key}><Link href={href(locale, { key })} className="tag tag--link">{c.serviceNames[key]}<Arrow size={13} className="flex-none" /></Link></li>
+                ))}
               </ul>
               <PersonFacts person={founder} c={c} />
             </div>
@@ -263,9 +263,12 @@ export const SeoText = ({ c }: { c: SiteContent }) => (
   </Section>
 )
 
-export const LinkTile = ({ title, to, more }: { title: string; to: string; more: string }) => (
+export const LinkTile = ({ title, to, more, text }: { title: string; to: string; more: string; text?: string }) => (
   <Link href={to} className="tile card-link reveal">
-    <h3 className="tile__title">{title}</h3>
+    <div>
+      <h3 className="tile__title">{title}</h3>
+      {text && <p className="tile__text">{text}</p>}
+    </div>
     <span className="flex items-center justify-between text-[0.9375rem] font-medium">{more}<span className="chip"><Arrow /></span></span>
   </Link>
 )

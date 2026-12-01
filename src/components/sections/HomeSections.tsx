@@ -56,35 +56,42 @@ export function ServicesBento({ locale, c }: P) {
 
 export { Advantages } from './Advantages'
 
-/** Phone, office and hours as an alternative to the form, all from the site's real contact data. */
-export function ContactRows({ c }: { c: SiteContent }) {
+/**
+ * "We work across Poland", then phone, office and hours as an alternative to the form, all from the site's real contact
+ * data. `phone` replaces the office number, e.g. with an expert's own.
+ */
+export function ContactRows({ c, phone }: { c: SiteContent; phone?: { phone: string; tel: string } }) {
   const p = c.pages.contact
+  const tel = phone ?? SITE
   const rows = [
-    { icon: <Phone size={18} />, label: p.phone, value: SITE.phone, to: `tel:${SITE.tel}` },
+    { icon: <Phone size={18} />, label: p.phone, value: tel.phone, to: `tel:${tel.tel}` },
     { icon: <Pin size={18} />, label: p.office, value: `${SITE.street}, ${SITE.city}`, to: SITE.maps, external: true },
     { icon: <Clock size={18} />, label: p.hours, value: p.hoursValue },
   ]
   return (
-    <ul className="reach reveal">
-      {rows.map((r) => {
-        const body = (
-          <>
-            <span className="reach__icon">{r.icon}</span>
-            <span className="min-w-0">
-              <span className="reach__label">{r.label}</span>
-              <span className="reach__value">{r.value}</span>
-            </span>
-          </>
-        )
-        return (
-          <li key={r.label}>
-            {r.to
-              ? <a href={r.to} className="reach__row reach__row--link" {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{body}</a>
-              : <div className="reach__row">{body}</div>}
-          </li>
-        )
-      })}
-    </ul>
+    <div className="reach-wrap">
+      <p className="reach__note reveal">{c.pages.serviceSections.worksAll}</p>
+      <ul className="reach reveal">
+        {rows.map((r) => {
+          const body = (
+            <>
+              <span className="reach__icon">{r.icon}</span>
+              <span className="min-w-0">
+                <span className="reach__label">{r.label}</span>
+                <span className="reach__value">{r.value}</span>
+              </span>
+            </>
+          )
+          return (
+            <li key={r.label}>
+              {r.to
+                ? <a href={r.to} className="reach__row reach__row--link" {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{body}</a>
+                : <div className="reach__row">{body}</div>}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 

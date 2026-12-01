@@ -67,7 +67,31 @@ export type Article = {
 }
 
 export type HeroCopy = { eyebrow: string; title: string; lead: string; image: ImageSlot }
-export type ServicePage = HeroCopy & { faq: Faq[]; description: Pending<string[]> }
+/** A card on a service page: paragraphs, an optional list, and paragraphs after the list. */
+export type ServiceCard = { title: string; text?: string[]; list?: string[]; after?: string[] }
+
+/**
+ * A section of a service page, in the client's order. `cards`: a heading over a grid of cards (numbered when `numbered`),
+ * with an optional closing `note`. `text`: a heading with paragraphs. `result`: one client's figures with a link to the full case.
+ */
+export type ServiceBlock =
+  | { kind: 'cards'; eyebrow?: string; h2?: string; lead?: string; items: ServiceCard[]; note?: string; numbered?: boolean }
+  | { kind: 'text'; eyebrow: string; h2: string; paragraphs: string[] }
+  | { kind: 'result'; eyebrow: string; h2: string; stats: Stat[]; text: string; note: string; button: string; caseId: CaseId }
+
+export type ServicePage = HeroCopy & {
+  /** More hero paragraphs under the lead. */
+  more?: string[]
+  /** `false` drops the credit capacity button from the hero and the closing panel. */
+  check?: boolean
+  about: Pending<{ h2?: string; paragraphs: string[]; list?: string[]; after?: string[] }>
+  blocks?: ServiceBlock[]
+  /** `false` when the page has its own benefits block in `blocks` instead of the shared advantages. */
+  sharedBenefits?: boolean
+  faq: Faq[]
+  /** The closing block with the client's own words, the button and the office contacts; otherwise the shared CTA. */
+  final?: { h2: string; lead: string; button?: string }
+}
 
 export type FormCopy = {
   name: string
@@ -128,6 +152,8 @@ export type SiteContent = {
   form: FormCopy
   seo: Record<StaticKey, { title: string; description: string }>
   serviceNames: Record<ServiceKey, string>
+  /** One line per credit type for its card on the credits page. */
+  serviceSummaries: Record<ServiceKey, string>
   categories: Record<CategoryId, string>
   home: {
     hero: HeroCopy & { experience: string; caption: string; captionRole: string }
@@ -151,10 +177,9 @@ export type SiteContent = {
   calculator: CalculatorCopy
   cta: { h2: string; lead: string }
   pages: {
-    credits: HeroCopy & { types: Heading; why: Heading; process: Heading; cases: Heading; faq: Heading & { items: Faq[] } }
+    credits: HeroCopy & { facts: string[]; types: Heading; why: Heading; process: Heading; cases: Heading; faq: Heading & { items: Faq[] } }
     services: Record<ServiceKey, ServicePage>
-    serviceSections: { about: string; benefits: Heading; process: Heading; faq: Heading }
-    otherCreditItems: string[]
+    serviceSections: { about: string; benefits: Heading; process: Heading; faq: Heading; worksAll: string }
     property: HeroCopy & {
       types: Heading & { items: Item[] }
       services: Heading & { items: Item[] }
@@ -172,7 +197,8 @@ export type SiteContent = {
       process: Heading & { steps?: Item[] }
       faq: Heading & { items?: Faq[] }
     }
-    team: HeroCopy & { experts: Heading }
+    /** `intro`: paragraphs under the lead. */
+    team: HeroCopy & { intro: string[]; experts: Heading }
     /** `instagram`: the client's Instagram posts, linked as cards (`INSTAGRAM_POSTS` in `lib/site`). */
     cases: HeroCopy & { instagram: Heading & { item: string; open: string } }
     blog: HeroCopy

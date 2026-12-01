@@ -7,10 +7,10 @@ export const HTML_LANG: Record<Locale, string> = { pl: 'pl', ua: 'uk', ru: 'ru' 
 export const isLocale = (v: string): v is Locale => (LOCALES as readonly string[]).includes(v)
 
 export type StaticKey =
-  | 'home' | 'credits' | 'mortgage' | 'cash' | 'refinancing' | 'consolidation' | 'otherCredit'
+  | 'home' | 'credits' | 'mortgage' | 'refinancing' | 'noDeposit' | 'cash' | 'consolidation' | 'business' | 'leasing'
   | 'property' | 'insurance' | 'team' | 'cases' | 'blog' | 'contact' | 'privacy' | 'cookies'
-export type ServiceKey = 'mortgage' | 'cash' | 'refinancing' | 'consolidation' | 'otherCredit'
-export type CaseId = 'ilawa' | 'new-build'
+export type ServiceKey = 'mortgage' | 'refinancing' | 'noDeposit' | 'cash' | 'consolidation' | 'business' | 'leasing'
+export type CaseId = 'ilawa' | 'new-build' | 'refinancing'
 export type ArticleId = 'ukrainians' | 'no-deposit' | 'zlecenie' | 'income'
 export type CategoryId = 'mortgage' | 'credits' | 'property' | 'insurance' | 'foreigners'
 
@@ -26,10 +26,12 @@ const STATIC_PATHS: Record<StaticKey, L> = {
   home: { pl: '', ua: '', ru: '' },
   credits: { pl: 'kredyty', ua: 'kredyty', ru: 'kredity' },
   mortgage: { pl: 'kredyty/kredyt-hipoteczny', ua: 'kredyty/ipoteka', ru: 'kredity/ipoteka' },
-  cash: { pl: 'kredyty/kredyt-gotowkowy', ua: 'kredyty/hotivkovyi-kredyt', ru: 'kredity/nalichnyj-kredit' },
   refinancing: { pl: 'kredyty/refinansowanie', ua: 'kredyty/refinansuvannia', ru: 'kredity/refinansirovanie' },
+  noDeposit: { pl: 'kredyty/rodzinny-kredyt-mieszkaniowy', ua: 'kredyty/bez-pershoho-vnesku', ru: 'kredity/bez-pervogo-vznosa' },
+  cash: { pl: 'kredyty/kredyt-gotowkowy', ua: 'kredyty/hotivkovyi-kredyt', ru: 'kredity/nalichnyj-kredit' },
   consolidation: { pl: 'kredyty/konsolidacja', ua: 'kredyty/konsolidatsiia', ru: 'kredity/konsolidaciya' },
-  otherCredit: { pl: 'kredyty/inne-uslugi', ua: 'kredyty/inshi-posluhy', ru: 'kredity/drugie-uslugi' },
+  business: { pl: 'kredyty/kredyt-dla-firm', ua: 'kredyty/kredyt-dlia-biznesu', ru: 'kredity/kredit-dlya-biznesa' },
+  leasing: { pl: 'kredyty/leasing', ua: 'kredyty/lizynh', ru: 'kredity/lizing' },
   property: { pl: 'nieruchomosci', ua: 'nerukhomist', ru: 'nedvizhimost' },
   insurance: { pl: 'ubezpieczenia', ua: 'strakhuvannia', ru: 'strahovanie' },
   team: { pl: 'zespol', ua: 'komanda', ru: 'komanda' },
@@ -43,6 +45,7 @@ const STATIC_PATHS: Record<StaticKey, L> = {
 const CASE_SLUGS: Record<CaseId, L> = {
   ilawa: { pl: 'kredyt-hipoteczny-para-z-ilawy', ua: 'ipoteka-dlia-pary-z-ilavy', ru: 'ipoteka-dlya-pary-iz-ilavy' },
   'new-build': { pl: 'mieszkanie-w-nowym-budownictwie', ua: 'kvartyra-u-novobudovi', ru: 'kvartira-v-novostrojke' },
+  refinancing: { pl: 'refinansowanie-kredytu-hipotecznego', ua: 'refinansuvannia-ipoteky', ru: 'refinansirovanie-ipoteki' },
 }
 
 const ARTICLE_SLUGS: Record<ArticleId, L> = {
@@ -106,4 +109,5 @@ export function staticParams(): { locale: Locale; slug: string[] }[] {
 
 export const CATEGORY_IDS = keys(CATEGORY_SLUGS)
 
-export const SERVICE_KEYS: ServiceKey[] = ['mortgage', 'cash', 'refinancing', 'consolidation', 'otherCredit']
+/** The credit services in the client's order: menu, footer, chips and the credits page all follow it. */
+export const SERVICE_KEYS: ServiceKey[] = ['mortgage', 'refinancing', 'noDeposit', 'cash', 'consolidation', 'business', 'leasing']

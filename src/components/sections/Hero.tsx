@@ -9,10 +9,10 @@ import { Section } from '@/components/ui/Section'
 import type { HeroCopy, SiteContent } from '@/content/types'
 import { HeroSpotlight } from './HeroSpotlight'
 import { ctaLinks } from '@/lib/links'
-import { href, type Locale, type ServiceKey } from '@/lib/routes'
+import { href, SERVICE_KEYS, type Locale, type ServiceKey } from '@/lib/routes'
 
 const delay = (i: number) => ({ '--i': i }) as CSSProperties
-const CHIPS: ServiceKey[] = ['mortgage', 'cash', 'refinancing', 'consolidation', 'otherCredit']
+const CHIPS: ServiceKey[] = SERVICE_KEYS
 
 /**
  * Home first screen. From 1024px a rounded photo banner under the header: copy top left, service links bottom left and
@@ -65,8 +65,11 @@ export function HomeHero({ locale, c, after }: { locale: Locale; c: SiteContent;
   )
 }
 
-/** Hero of the inner pages. The DOM order is the required mobile order; columns only move from 1024px. */
-export function Hero({ locale, c, copy }: { locale: Locale; c: SiteContent; copy: HeroCopy }) {
+/**
+ * Hero of the inner pages. The DOM order is the required mobile order; columns only move from 1024px.
+ * `more`: paragraphs under the lead; `facts`: a short line of key facts; `check={false}` leaves only the consultation button.
+ */
+export function Hero({ locale, c, copy, more, facts, check = true }: { locale: Locale; c: SiteContent; copy: HeroCopy; more?: string[]; facts?: string[]; check?: boolean }) {
   const links = ctaLinks(locale)
   return (
     <section className="section">
@@ -78,11 +81,13 @@ export function Hero({ locale, c, copy }: { locale: Locale; c: SiteContent; copy
         <ImageWrapper image={copy.image} priority sizes="100vw" className="hero__media aspect-[4/3] lg:aspect-auto lg:h-[min(58vh,560px)]" />
         <div className="hero__body enter" style={delay(2)}>
           <p className="t-lead">{copy.lead}</p>
+          {more?.map((t) => <p key={t} className="hero__more">{t}</p>)}
+          {facts && <ul className="hero__facts">{facts.map((f) => <li key={f}>{f}</li>)}</ul>}
         </div>
         <div className="hero__cta enter" style={delay(3)}>
           <div className="btn-group">
             <Button href={links.consult}>{c.ui.consult}</Button>
-            <Button href={links.check} variant="secondary">{c.ui.check}</Button>
+            {check && <Button href={links.check} variant="secondary">{c.ui.check}</Button>}
           </div>
         </div>
       </div>
@@ -91,12 +96,13 @@ export function Hero({ locale, c, copy }: { locale: Locale; c: SiteContent; copy
 }
 
 /** Text-only hero for listing and legal pages. */
-export const TextHero = ({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) => (
+export const TextHero = ({ eyebrow, title, lead, more }: { eyebrow: string; title: string; lead?: string; more?: string[] }) => (
   <Section>
     <header className="mx-auto max-w-[896px] text-center">
       <p className="t-label eyebrow enter">{eyebrow}</p>
       <h1 className="t-h1-page words--now mt-4"><Words text={title} /></h1>
       {lead && <p className="t-lead enter mx-auto mt-5" style={delay(2)}>{lead}</p>}
+      {more?.length ? <div className="enter mx-auto mt-5 grid max-w-[64ch] gap-3 text-muted" style={delay(3)}>{more.map((t) => <p key={t}>{t}</p>)}</div> : null}
     </header>
   </Section>
 )

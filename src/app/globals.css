@@ -532,6 +532,200 @@
     color: var(--color-white);
   }
 
+  .tile__text {
+    margin-top: 12px;
+    max-width: 42ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    transition: color 0.35s;
+  }
+
+  a.tile:hover .tile__text {
+    color: var(--color-on-dark-secondary);
+  }
+
+  /* Inner hero: more paragraphs under the lead and a short line of key facts. */
+  .hero__more {
+    max-width: 58ch;
+    margin: 12px auto 0;
+    color: var(--color-text-secondary);
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .hero__facts li {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* Service page text: a heading, paragraphs and a dotted list, spaced evenly. */
+  .about-copy {
+    display: grid;
+    gap: 16px;
+    max-width: 68ch;
+  }
+
+  .about-copy .t-h2 {
+    margin-bottom: 8px;
+  }
+
+  /* Service page cards: white, optionally numbered, two or three a row. */
+  .info-grid {
+    display: grid;
+    gap: var(--tile-gap);
+  }
+
+  .info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 22px 26px;
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+  }
+
+  .info-card__num {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .info-card__title {
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);
+    line-height: 1.25;
+  }
+
+  .info-card__text {
+    display: grid;
+    gap: 10px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .info-card__text .facts__list {
+    color: var(--color-primary);
+  }
+
+  .info-note {
+    max-width: 64ch;
+    margin-top: 24px;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 768px) {
+    .info-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info-card {
+      padding: 32px 30px 34px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .info-grid.lg\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .info-note {
+      margin-left: calc((100% + 24px) / 4);
+    }
+  }
+
+  /* One client's result on a dark panel: heading, three figures, the story and a link to the case. */
+  .result {
+    display: grid;
+    gap: 32px;
+  }
+
+  .result__stats {
+    display: grid;
+    gap: var(--tile-gap);
+  }
+
+  .result__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+    padding: 18px 20px;
+    border-radius: var(--radius-inner);
+    background: var(--color-on-dark-soft);
+  }
+
+  .result__stat dd {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .result__stat dt {
+    font-size: 0.875rem;
+    color: var(--color-on-dark-secondary);
+  }
+
+  .result__note {
+    margin-top: 14px;
+    font-size: 0.875rem;
+    color: var(--color-on-dark-secondary);
+  }
+
+  @media (min-width: 768px) {
+    .result__stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .result {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 48px;
+    }
+
+    .result__stats {
+      grid-column: 1 / -1;
+    }
+
+    .result__body {
+      grid-column: 2;
+    }
+  }
+
+  /* Closing block of a service page: the client's words and button, the office contacts beside them. */
+  .final {
+    display: grid;
+    gap: 32px;
+  }
+
+  @media (min-width: 1024px) {
+    .final {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 48px;
+      align-items: end;
+    }
+  }
+
   /* Designed panels shown until the client's photographs arrive. */
   .placeholder {
     position: absolute;
@@ -2784,7 +2978,8 @@
       cursor: default;
     }
 
-    .facts__panel {
+    /* Doubled class: the generic .accordion__panel rule comes later in the file and would close it again. */
+    .facts__panel.accordion__panel {
       grid-template-rows: 1fr;
     }
   }
@@ -4166,6 +4361,11 @@
   .reach {
     display: grid;
     gap: var(--tile-gap);
+  }
+
+  .reach__note {
+    margin-bottom: 14px;
+    font-weight: 500;
   }
 
   .reach__row {

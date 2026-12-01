@@ -16,7 +16,7 @@ import type { SiteContent } from '@/content/types'
 import { ctaLinks } from '@/lib/links'
 import { href, isLocale, SERVICE_KEYS, LOCALES, resolve, staticParams, type Locale, type PageRef, type ServiceKey } from '@/lib/routes'
 import { faqLd, organizationLd, pageMetadata } from '@/lib/seo'
-import { SITE } from '@/lib/site'
+import { EXPERT_PHONES, SITE } from '@/lib/site'
 
 type Props = { params: Promise<{ locale: string; slug?: string[] }> }
 
@@ -129,6 +129,7 @@ export default async function Page(props: Props) {
         formTitle={c.pages.contact.formTitle}
         closeLabel={c.ui.close}
         aside={<ContactRows c={c} />}
+        expertAsides={Object.fromEntries(Object.entries(EXPERT_PHONES).map(([id, phone]) => [id, <ContactRows key={id} c={c} phone={phone} />]))}
         experts={c.people.map(({ id, name, role, image }) => ({ id, name, role, image }))}
         expertLabel={c.ui.yourExpert}
       >

@@ -13,30 +13,29 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Accordion } from '@/components/ui/Accordion'
 import { Words } from '@/components/ui/Words'
 import { Hero, TextHero } from '@/components/sections/Hero'
-import { Advantages, ConsultForm, CreditCheck, FormBand, Process, processCta } from '@/components/sections/HomeSections'
+import { Advantages, ConsultForm, ContactRows, CreditCheck, FormBand, Process, processCta } from '@/components/sections/HomeSections'
 import { ArticleCard, CaseCard, CasesSection, FaqSection, LinkTile, TeamSection } from '@/components/sections/Shared'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { visibleArticles, visibleFaqs } from '@/content'
-import type { SiteContent } from '@/content/types'
+import type { ServiceBlock, ServiceCard, SiteContent } from '@/content/types'
 import { cx } from '@/lib/cx'
 import { ctaLinks, FORM_ANCHOR } from '@/lib/links'
 import { MEDIA } from '@/content/media'
-import { CATEGORY_IDS, href, type ArticleId, type CaseId, type CategoryId, type Locale, type ServiceKey } from '@/lib/routes'
+import { CATEGORY_IDS, href, SERVICE_KEYS, type ArticleId, type CaseId, type CategoryId, type Locale, type ServiceKey } from '@/lib/routes'
 import { INSTAGRAM_POSTS, SITE } from '@/lib/site'
 
 type P = { locale: Locale; c: SiteContent }
 
-const SERVICES: ServiceKey[] = ['mortgage', 'cash', 'refinancing', 'consolidation', 'otherCredit']
 
 export function CreditsPage({ locale, c }: P) {
   const p = c.pages.credits
   return (
     <>
-      <Hero locale={locale} c={c} copy={p} />
+      <Hero locale={locale} c={c} copy={p} facts={p.facts} />
       <Section>
         <SectionHeader {...p.types} />
-        <div className="grid gap-tile sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((key) => <LinkTile key={key} title={c.serviceNames[key]} to={href(locale, { key })} more={c.ui.more} />)}
+        <div className="grid gap-tile sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICE_KEYS.map((key) => <LinkTile key={key} title={c.serviceNames[key]} text={c.serviceSummaries[key]} to={href(locale, { key })} more={c.ui.more} />)}
         </div>
       </Section>
       <Advantages heading={p.why} items={c.home.advantages.items} cta={processCta(locale, c)} />
@@ -49,28 +48,116 @@ export function CreditsPage({ locale, c }: P) {
   )
 }
 
+/** A card's paragraphs, list and closing paragraphs. */
+const CardBody = ({ card }: { card: ServiceCard }) => (
+  <>
+    {card.text?.map((t) => <p key={t}>{t}</p>)}
+    {card.list && <ul className="facts__list">{card.list.map((t) => <li key={t}>{t}</li>)}</ul>}
+    {card.after?.map((t) => <p key={t}>{t}</p>)}
+  </>
+)
+
+/** A section of a service page: a grid of cards, or one client's result with a link to the case. */
+function ServiceSection({ block, locale }: { block: ServiceBlock; locale: Locale }) {
+  if (block.kind === 'result') {
+    return (
+      <Section>
+        <div className="panel-dark surface result reveal">
+          <div className="result__head">
+            <p className="t-label eyebrow">{block.eyebrow}</p>
+            <h2 className="t-h2 mt-4">{block.h2}</h2>
+          </div>
+          <dl className="result__stats">
+            {block.stats.map((s) => (
+              <div key={s.label} className="result__stat">
+                <dt>{s.label}</dt>
+                <dd><CountUp value={s.value} /></dd>
+              </div>
+            ))}
+          </dl>
+          <div className="result__body">
+            <p className="t-lead text-on-dark">{block.text}</p>
+            <p className="result__note">{block.note}</p>
+            <div className="btn-group mt-6"><Button href={href(locale, { key: 'case', id: block.caseId })} variant="light">{block.button}</Button></div>
+          </div>
+        </div>
+      </Section>
+    )
+  }
+  if (block.kind === 'text') {
+    return (
+      <Section>
+        <div className="reveal grid gap-4 lg:grid-cols-12 lg:gap-6">
+          <p className="t-label eyebrow self-start lg:col-span-3">{block.eyebrow}</p>
+          <div className="about-copy lg:col-span-9">
+            <h2 className="t-h2">{block.h2}</h2>
+            {block.paragraphs.map((t) => <p key={t} className="t-lead text-muted">{t}</p>)}
+          </div>
+        </div>
+      </Section>
+    )
+  }
+  const cols = block.items.length % 3 === 0 ? 'lg:grid-cols-3' : ''
+  return (
+    <Section>
+      {block.h2 && <SectionHeader eyebrow={block.eyebrow ?? ''} h2={block.h2} lead={block.lead} />}
+      <ul className={cx('info-grid', cols)}>
+        {block.items.map((card, i) => (
+          <li key={card.title} className="info-card reveal">
+            {block.numbered && <span className="info-card__num">{String(i + 1).padStart(2, '0')}</span>}
+            <h3 className="info-card__title">{card.title}</h3>
+            <div className="info-card__text"><CardBody card={card} /></div>
+          </li>
+        ))}
+      </ul>
+      {block.note && <p className="info-note reveal">{block.note}</p>}
+    </Section>
+  )
+}
+
+/** Closing block in the client's words: heading, text and button, with the office contacts beside it. */
+function FinalBlock({ final, c, locale }: { final: { h2: string; lead: string; button?: string }; c: SiteContent; locale: Locale }) {
+  return (
+    <Section>
+      <div className="panel-dark surface final">
+        <div className="final__copy">
+          <h2 className="t-h2" data-reveal><Words text={final.h2} /></h2>
+          <p className="reveal mt-4 text-on-dark">{final.lead}</p>
+          <div className="btn-group reveal mt-8"><Button href={ctaLinks(locale).consult} variant="light">{final.button ?? c.ui.consult}</Button></div>
+        </div>
+        <div className="final__reach">
+          <ContactRows c={c} />
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 export function ServicePage({ locale, c, service }: P & { service: ServiceKey }) {
   const p = c.pages.services[service]
   const s = c.pages.serviceSections
-  const list = service === 'otherCredit' ? c.pages.otherCreditItems : null
+  const check = p.check !== false
   return (
     <>
-      <Hero locale={locale} c={c} copy={p} />
-      {(p.description || list) && (
+      <Hero locale={locale} c={c} copy={p} more={p.more} check={check} />
+      {p.about && (
         <Section>
           <div className="reveal grid gap-4 lg:grid-cols-12 lg:gap-6">
             <p className="t-label eyebrow self-start lg:col-span-3">{s.about}</p>
-            <div className="lg:col-span-9">
-              {list && <ul className="grid gap-2">{list.map((i) => <li key={i} className="card t-h3">{i}</li>)}</ul>}
-              {p.description && <div className={cx('grid gap-4', list && 'mt-6')}>{p.description.map((t) => <p key={t} className="t-lead text-muted">{t}</p>)}</div>}
+            <div className="about-copy lg:col-span-9">
+              {p.about.h2 && <h2 className="t-h2">{p.about.h2}</h2>}
+              {p.about.paragraphs.map((t) => <p key={t} className="t-lead text-muted">{t}</p>)}
+              {p.about.list && <ul className="facts__list t-lead">{p.about.list.map((t) => <li key={t}>{t}</li>)}</ul>}
+              {p.about.after?.map((t) => <p key={t} className="t-lead text-muted">{t}</p>)}
             </div>
           </div>
         </Section>
       )}
-      <Advantages heading={s.benefits} items={c.home.advantages.items} cta={processCta(locale, c)} />
+      {p.blocks?.map((b, i) => <ServiceSection key={i} block={b} locale={locale} />)}
+      {p.sharedBenefits !== false && <Advantages heading={s.benefits} items={c.home.advantages.items} cta={processCta(locale, c)} />}
       <Process heading={s.process} steps={c.home.process.steps.slice(0, 4)} cta={processCta(locale, c)} />
       <FaqSection heading={s.faq} items={p.faq} pendingLabel={c.ui.pending} />
-      <CTASection locale={locale} c={c} />
+      {p.final ? <FinalBlock final={p.final} c={c} locale={locale} /> : <CTASection locale={locale} c={c} check={check} />}
     </>
   )
 }
@@ -186,7 +273,7 @@ export function TeamPage({ locale, c }: P) {
   const p = c.pages.team
   return (
     <>
-      <TextHero eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
+      <TextHero eyebrow={p.eyebrow} title={p.title} lead={p.lead} more={p.intro} />
       <TeamSection locale={locale} c={c} full />
       <CTASection locale={locale} c={c} />
     </>

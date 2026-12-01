@@ -17,7 +17,7 @@ export type ModalExpert = Pick<Person, 'id' | 'name' | 'role' | 'image'>
  * A link from an expert's profile carries `?ekspert=<id>`: the pop-up then shows that expert's photo, name and role, and
  * the form inside starts afresh and sends the lead tagged with them.
  */
-export function ConsultModal({ trigger, eyebrow, title, lead, formTitle, closeLabel, aside, experts, expertLabel, children }: {
+export function ConsultModal({ trigger, eyebrow, title, lead, formTitle, closeLabel, aside, expertAsides, experts, expertLabel, children }: {
   trigger: string
   eyebrow: string
   title: string
@@ -25,6 +25,8 @@ export function ConsultModal({ trigger, eyebrow, title, lead, formTitle, closeLa
   formTitle: string
   closeLabel: string
   aside: ReactNode
+  /** Contacts shown instead of `aside` when booking with a given expert, keyed by their id. */
+  expertAsides?: Record<string, ReactNode>
   experts: ModalExpert[]
   expertLabel: string
   children: ReactNode
@@ -104,7 +106,7 @@ export function ConsultModal({ trigger, eyebrow, title, lead, formTitle, closeLa
             <Fragment key={expert?.id ?? 'office'}>{children}</Fragment>
           </ExpertContext>
         </div>
-        <div className="modal__reach">{aside}</div>
+        <div className="modal__reach">{(expert && expertAsides?.[expert.id]) ?? aside}</div>
       </div>
     </dialog>
   )

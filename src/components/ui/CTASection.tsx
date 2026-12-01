@@ -5,7 +5,7 @@ import { Button } from './Button'
 import { Container } from './Container'
 import { Words } from './Words'
 
-export const CTASection = ({ locale, c }: { locale: Locale; c: SiteContent }) => {
+export const CTASection = ({ locale, c, check = true }: { locale: Locale; c: SiteContent; check?: boolean }) => {
   const links = ctaLinks(locale)
   return (
     <section className="section">
@@ -17,7 +17,7 @@ export const CTASection = ({ locale, c }: { locale: Locale; c: SiteContent }) =>
           </div>
           <div className="cta-actions reveal lg:col-span-5">
             <Button href={links.consult} variant="light">{c.ui.consult}</Button>
-            <Button href={links.check} variant="ghost">{c.ui.check}</Button>
+            {check && <Button href={links.check} variant="ghost">{c.ui.check}</Button>}
           </div>
         </div>
       </Container>

@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { Container } from '@/components/ui/Container'
 import { Facebook, Instagram, Pin } from '@/components/ui/Icons'
 import type { SiteContent } from '@/content/types'
-import { href, type Locale, type ServiceKey } from '@/lib/routes'
+import { href, SERVICE_KEYS, type Locale, type ServiceKey } from '@/lib/routes'
 import { SITE } from '@/lib/site'
 
-const SERVICES: ServiceKey[] = ['mortgage', 'cash', 'refinancing', 'consolidation', 'otherCredit']
+const SERVICES: ServiceKey[] = SERVICE_KEYS
 const linkCls = 'flex min-h-8 items-center hover:opacity-60'
 const headCls = 't-label mb-4 text-on-dark lg:mb-6'
 // Hairline above each group on phones and tablets only.

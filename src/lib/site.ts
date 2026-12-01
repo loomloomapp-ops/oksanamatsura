@@ -11,6 +11,14 @@ export const SITE = {
   facebook: 'https://www.facebook.com/share/1ADo3TXZUU/' as string | null,
 }
 
+/**
+ * An expert's own phone, shown instead of the office number in the pop-up opened from their profile.
+ * Keyed by `Person.id`; experts without an entry show the office number.
+ */
+export const EXPERT_PHONES: Record<string, { phone: string; tel: string }> = {
+  'alina-korobko': { phone: '+48 575 871 343', tel: '+48575871343' },
+}
+
 /** The client's Instagram posts with client stories, newest first (share tracking parameters removed). */
 export const INSTAGRAM_POSTS = ['DeKPhEvsQZF', 'DdZRh_0m3Os', 'DcwNzpVoDDM', 'Db6EN-EgPss', 'Da3GXLaDLey', 'DahgS8aj5nL', 'DaArdHwD-by', 'DZcA8iOsBsU', 'DUlnu-AjNDm'].map(
   (id) => `https://www.instagram.com/p/${id}/`,

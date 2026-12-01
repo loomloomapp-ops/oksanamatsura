@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getContent } from '@/content'
 import { buildSchema, LEAD_KINDS, type LeadKind } from '@/lib/forms'
-import { appendToSheet, emailConfigured, sendNotification, sheetsConfigured } from '@/lib/leads'
+import { appendToSheet, emailConfigured, sendNotification, sendToSheetWebhook, sheetsConfigured, webhookConfigured } from '@/lib/leads'
 
 export const runtime = 'nodejs'
 
@@ -40,7 +40,11 @@ export async function POST(req: Request) {
     kind, locale: String(body.locale ?? ''), page: String(body.page ?? ''),
     expert: expert ? { id: expert.id, name: expert.name } : null, values: parsed.data,
   }
-  const tasks = [sheetsConfigured() && appendToSheet(lead), emailConfigured() && sendNotification(lead)].filter(Boolean) as Promise<void>[]
+  const tasks = [
+    webhookConfigured() && sendToSheetWebhook(lead),
+    sheetsConfigured() && appendToSheet(lead),
+    emailConfigured() && sendNotification(lead),
+  ].filter(Boolean) as Promise<void>[]
 
   if (tasks.length === 0) {
     // Never report success in production when the lead would be lost.

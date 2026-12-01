@@ -7,6 +7,8 @@ export type Lead = { kind: LeadKind; locale: string; page: string; expert: { id:
 const env = process.env
 export const sheetsConfigured = () => !!(env.GOOGLE_SERVICE_ACCOUNT_EMAIL && env.GOOGLE_PRIVATE_KEY && env.GOOGLE_SHEET_ID)
 export const emailConfigured = () => !!(env.RESEND_API_KEY && env.LEAD_EMAIL_FROM && env.LEAD_EMAIL_TO)
+/** The simpler route to a sheet: a Google Apps Script web app bound to it (docs/google-sheet-apps-script.gs). */
+export const webhookConfigured = () => !!(env.GOOGLE_SHEET_WEBHOOK && env.GOOGLE_SHEET_SECRET)
 
 const b64 = (v: string | Buffer) => Buffer.from(v).toString('base64url')
 
@@ -82,4 +84,28 @@ export async function sendNotification(lead: Lead) {
     }),
   })
   if (!res.ok) throw new Error(`email ${res.status}`)
+}
+
+/** Column headings in Polish, the office's working language; the questions come from the questionnaire config. */
+const HEADINGS = { name: 'Imię i nazwisko', phone: 'Telefon' }
+
+/**
+ * Sends the lead to the Apps Script web app, which appends it to the "Wszystkie zgłoszenia" tab and, when the visitor
+ * booked with an expert, to that expert's own tab. Headings travel with every row so a new tab sets itself up.
+ */
+export async function sendToSheetWebhook(lead: Lead) {
+  const fields = FORMS[lead.kind]
+  const headers = ['Data', 'Formularz', 'Język', 'Strona', 'Ekspert', ...fields.map((f) => (typeof f.label === 'string' ? HEADINGS[f.label] : f.label.pl))]
+  const values = [
+    new Date().toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }), lead.kind, lead.locale, lead.page, lead.expert?.name ?? '',
+    ...fields.map((f) => answerText(f, lead.values[f.name])),
+  ]
+  const res = await fetch(env.GOOGLE_SHEET_WEBHOOK!, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ secret: env.GOOGLE_SHEET_SECRET, expert: lead.expert?.name ?? '', headers, values }),
+    redirect: 'follow',
+  })
+  const reply = res.ok ? ((await res.json().catch(() => null)) as { ok?: boolean } | null) : null
+  if (!reply?.ok) throw new Error(`sheet webhook ${res.status}`)
 }
