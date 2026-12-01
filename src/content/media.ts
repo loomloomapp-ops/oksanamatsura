@@ -4,7 +4,7 @@ import type { ImageSlot, SiteContent } from './types'
 /**
  * Photographs shared by all languages. Replace a path here to change it everywhere.
  * These are temporary CC0 architecture images, see docs/image-credits.md.
- * Portraits and the office stay empty until the client supplies them. Case images are illustrations supplied by the user.
+ * Portraits are the client's own photos (`portraits`); the office stays empty until the client supplies it. Case images are illustrations supplied by the user.
  */
 export const MEDIA = {
   hero: '/images/hero-interior.webp',
@@ -29,6 +29,17 @@ export const MEDIA = {
     ilawa: { src: '/images/case-ilawa.webp', position: '80% 60%' },
     'new-build': { src: '/images/case-new-build.webp', position: '45% 45%' },
   } satisfies Partial<Record<CaseId, { src: string; position: string }>> as Partial<Record<CaseId, { src: string; position: string }>>,
+  /**
+   * The team's own photos, supplied by the client, keyed by `Person.id`. `position` keeps the face in frame when a
+   * photo is cropped to a wide box; the pop-up zooms in on the same point.
+   */
+  portraits: {
+    'oksana-matsura': { src: '/images/team/oksana-matsura.webp', position: '58% 26%' },
+    'alina-korobko': { src: '/images/team/alina-korobko.webp', position: '50% 18%' },
+    'denys-petelin': { src: '/images/team/denys-petelin.webp', position: '50% 20%' },
+    'alina-dovhan': { src: '/images/team/alina-dovhan.webp', position: '50% 26%' },
+    'larysa-belkova': { src: '/images/team/larysa-belkova.webp', position: '50% 22%' },
+  } as Partial<Record<string, { src: string; position: string }>>,
   /** Contact page: an illustration of an office with a view of Łódź, supplied by the user; not the real office. */
   contact: '/images/contact-office.webp',
   articles: ['/images/interior-window.webp', '/images/balcony-glass.webp', '/images/facade-lines.webp', '/images/interior-light.webp'],
@@ -54,6 +65,11 @@ export function applyMedia(c: SiteContent): SiteContent {
     if (img) stock(item.image, img.src, img.position)
   }
   stock(copy.pages.contact.image, MEDIA.contact, '92% 50%')
+  // Real photos of real people: they keep their descriptive alt.
+  for (const person of copy.people) {
+    const photo = MEDIA.portraits[person.id]
+    if (photo) Object.assign(person.image, photo)
+  }
   copy.articles.forEach((a, i) => stock(a.cover, MEDIA.articles[i % MEDIA.articles.length]))
   return copy
 }

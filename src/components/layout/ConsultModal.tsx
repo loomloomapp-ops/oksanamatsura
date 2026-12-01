@@ -82,7 +82,7 @@ export function ConsultModal({ trigger, eyebrow, title, lead, formTitle, closeLa
               <div className="modal__expert">
                 <div className="modal__photo">
                   {expert.image.src
-                    ? <Image src={expert.image.src} alt={expert.image.alt} fill sizes="120px" className="object-cover" style={{ objectPosition: expert.image.position }} />
+                    ? <Image src={expert.image.src} alt={expert.image.alt} fill sizes="200px" className="object-cover" style={{ objectPosition: expert.image.position, transformOrigin: expert.image.position }} />
                     : <Monogram name={expert.name} small />}
                 </div>
                 <div>

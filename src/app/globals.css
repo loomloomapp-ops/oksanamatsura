@@ -1814,7 +1814,7 @@
 
     .roster__row {
       display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) auto;
+      grid-template-columns: 44px auto minmax(0, 1fr);
       align-items: center;
       column-gap: 12px;
       min-height: 68px;
@@ -1863,8 +1863,17 @@
       transition: opacity 0.3s;
     }
 
+    /* The name stays on one line; a long role (the founder's) wraps instead. */
+    .roster__name {
+      white-space: nowrap;
+    }
+
     .roster__role {
+      justify-self: end;
+      max-width: 14em;
       margin: 0;
+      text-align: right;
+      text-wrap: balance;
     }
 
     .roster__row[aria-pressed='true'] {
@@ -4214,6 +4223,11 @@
     overflow: hidden;
     border-radius: var(--radius-inner);
     background: var(--color-white);
+  }
+
+  /* A full-length photo in a small square: zoom in on the face. */
+  .modal__photo img {
+    scale: 1.9;
   }
 
   .modal__photo .monogram {
