@@ -65,6 +65,8 @@
   --color-on-dark-line: var(--color-on-dark-border);
   --color-on-dark-soft: var(--color-on-dark-soft);
   --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  /* Headings: Source Sans 3; text, buttons, labels and the logo stay in Montserrat. */
+  --font-display: var(--font-source), var(--font-montserrat), system-ui, sans-serif;
   --radius-card: 16px;
   --radius-inner: 12px;
   --spacing-tile: var(--tile-gap);
@@ -98,8 +100,12 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
     font-weight: 500;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -176,9 +182,18 @@
   .t-h2,
   .t-h3,
   .t-stat {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+  }
+
+  /* Small uppercase labels set as headings keep the text face. */
+  h1.t-label,
+  h2.t-label,
+  h3.t-label,
+  h4.t-label {
+    font-family: var(--font-sans);
+    letter-spacing: 0.06em;
   }
 
   .t-h1-page {
@@ -1495,6 +1510,11 @@
 
   .roster__num {
     display: none;
+  }
+
+  .roster__name,
+  .roster__who {
+    font-family: var(--font-display);
   }
 
   .roster__name {
