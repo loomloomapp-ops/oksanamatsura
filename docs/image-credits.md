@@ -2,7 +2,7 @@
 
 ## Client photo shoots
 
-Photos from the client's own shoots, supplied by the user on 2026-12-01 (`Assets/зображення нові/`), cropped and converted to WebP. The team portraits in `public/images/team/` are separate and unchanged.
+Photos from the client's own shoots, supplied by the user on 2026-12-01 (`Assets/зображення нові/`, web exports up to 2500px), converted to WebP. All of them were then re-exported from the full-size files of the same frames (`Assets/найновіше /`, up to 7008px) at 2400px wide (portrait) or 3600px wide (landscape), WebP quality 94, with no other change. The team portraits in `public/images/team/` are separate and unchanged.
 
 Inner page heroes (full portrait frames, 4:5 card):
 - `hero-credits.webp`: Кредитні експерти DSC06127
