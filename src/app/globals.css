@@ -776,7 +776,7 @@
     line-height: 1.4;
   }
 
-  /* Hero: centred copy, then a wide banner with cards moving across it. The DOM is the mobile order. */
+  /* Inner hero: centred copy with the portrait photo under the heading; the DOM is the mobile order. */
   .hero__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -809,37 +809,67 @@
     padding-inline: var(--gutter);
   }
 
+  /*
+   * From 1024px: copy on the left, the portrait photo card on the right, inside the page container like every other
+   * section. The copy sits in the vertical middle of the photo; the DOM order stays the mobile one.
+   */
   @media (min-width: 1024px) {
     .hero__grid {
+      max-width: 1500px;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-rows: 1fr auto auto auto 1fr;
       grid-template-areas:
-        'head'
-        'body'
-        'cta'
-        'media';
+        '. media'
+        'head media'
+        'body media'
+        'cta media'
+        '. media';
+      column-gap: 54px;
+      row-gap: 0;
+      text-align: left;
+    }
+
+    .hero__head,
+    .hero__body,
+    .hero__cta {
+      padding-inline: 0;
     }
 
     .hero__head {
       grid-area: head;
     }
 
+    .hero__head h1 {
+      max-width: 15em;
+    }
+
     .hero__body {
       grid-area: body;
+      margin-top: 24px;
+    }
+
+    .hero__body .t-lead,
+    .hero__more {
+      max-width: 52ch;
+      margin-inline: 0;
+    }
+
+    .hero__facts,
+    .hero__cta .btn-group {
+      justify-content: flex-start;
     }
 
     .hero__cta {
       grid-area: cta;
-      margin-bottom: 24px;
+      margin-top: 32px;
     }
 
     .hero__media {
       grid-area: media;
+      margin-inline: 0;
     }
-
-    .hero__head h1 {
-      max-width: 1040px;
-      margin-inline: auto;
-    }
-
   }
 
   /* Home first screen. Below 1024px the photo sits in the flow on a brown surface; from 1024px it fills the whole hero. */

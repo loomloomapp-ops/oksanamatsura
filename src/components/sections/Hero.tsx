@@ -66,7 +66,8 @@ export function HomeHero({ locale, c, after }: { locale: Locale; c: SiteContent;
 }
 
 /**
- * Hero of the inner pages. The DOM order is the required mobile order; columns only move from 1024px.
+ * Hero of the inner pages, built for portrait photos: from 1024px copy left and a 4:5 photo card right. The DOM order
+ * is the required mobile order; columns only move from 1024px.
  * `more`: paragraphs under the lead; `facts`: a short line of key facts; `check={false}` leaves only the consultation button.
  */
 export function Hero({ locale, c, copy, more, facts, check = true }: { locale: Locale; c: SiteContent; copy: HeroCopy; more?: string[]; facts?: string[]; check?: boolean }) {
@@ -78,7 +79,7 @@ export function Hero({ locale, c, copy, more, facts, check = true }: { locale: L
           <p className="t-label eyebrow enter">{copy.eyebrow}</p>
           <h1 className="t-h1-page words--now mt-4"><Words text={copy.title} /></h1>
         </div>
-        <ImageWrapper image={copy.image} priority sizes="100vw" className="hero__media aspect-[4/3] lg:aspect-auto lg:h-[min(58vh,560px)]" />
+        <ImageWrapper image={copy.image} priority sizes="(max-width: 1023px) 100vw, 40vw" className="hero__media aspect-[4/5] lg:max-h-[min(720px,calc(100svh-150px))]" />
         <div className="hero__body enter" style={delay(2)}>
           <p className="t-lead">{copy.lead}</p>
           {more?.map((t) => <p key={t} className="hero__more">{t}</p>)}

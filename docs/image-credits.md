@@ -4,19 +4,22 @@
 
 Photos from the client's own shoots, supplied by the user on 2026-12-01 (`Assets/зображення нові/`), cropped and converted to WebP. The team portraits in `public/images/team/` are separate and unchanged.
 
-Credit team (`web-ahentsiia-nerukhomosti/Кредитні експерти`):
-- `credits-team.webp`: DSC06136 (credits page and home "Kredyty")
-- `mortgage-meeting.webp`: DSC05804
-- `refinancing-review.webp`: DSC06039
-- `cash-laptop.webp`: DSC05959
+Inner page heroes (full portrait frames, 4:5 card):
+- `hero-credits.webp`: Кредитні експерти DSC06127
+- `hero-property.webp`: Агенція нерухомості DSC06263
+- `hero-insurance.webp`: Агенція нерухомості DSC06916
+- `hero-mortgage.webp`: Кредитні експерти DSC05804
+- `hero-refinancing.webp`: Кредитні експерти DSC06039
+- `hero-family-credit.webp`: Агенція нерухомості DSC06580 (Rodzinny Kredyt Mieszkaniowy)
+- `hero-cash.webp`: Кредитні експерти DSC05959
+- `hero-consolidation.webp`: Агенція нерухомості DSC06562
+- `hero-business.webp`: Агенція нерухомості DSC06514
+- `hero-leasing.webp`: Агенція нерухомості DSC06401
 
-Property agency (`web-ahentsiia-nerukhomosti/Агенція нерухомості`):
-- `property-agents.webp`: DSC06235 (property page and home "Nieruchomości")
-- `insurance-consult.webp`: DSC06915 (insurance page and home "Ubezpieczenia")
-- `family-credit.webp`: DSC06580 (Rodzinny Kredyt Mieszkaniowy)
-- `consolidation-docs.webp`: DSC06562
-- `business-signing.webp`: DSC06514
-- `leasing-folder.webp`: DSC06401
+Home direction cards (landscape):
+- `credits-team.webp`: Кредитні експерти DSC06136
+- `property-agents.webp`: Агенція нерухомості DSC06235
+- `insurance-consult.webp`: Агенція нерухомості DSC06915
 
 Oksana Matsura (`web-oksana/gotowe`):
 - `contact-oksana.webp`: DSC07855 (contact page)

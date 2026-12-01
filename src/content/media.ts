@@ -6,30 +6,36 @@ const photo = (name: string, position: string): Photo => ({ src: `/images/${name
 
 /**
  * Photographs shared by all languages. Replace a path here to change it everywhere.
- * Pages, services, contact and article covers use the client's own photo shoots (the credit team, the property agency
- * and Oksana's personal shoot), see docs/image-credits.md. `position` keeps the faces inside the wide hero banner.
+ * Page heroes, home directions, contact and article covers use the client's own photo shoots (the credit team, the property agency
+ * and Oksana's personal shoot), see docs/image-credits.md.
  * The home hero, the process block and the property market tiles keep their earlier images.
  * Portraits are the client's own photos (`portraits`). Case images are illustrations supplied by the user.
  */
 export const MEDIA = {
   hero: '/images/hero-interior.webp',
   process: '/images/process-keys.webp',
-  /** Each direction shows the same photo on the home page and in its own page hero. */
+  /** The three directions on the home page (landscape shots for the 4:3 cards). */
   services: {
     credit: photo('credits-team', '50% 50%'),
     property: photo('property-agents', '50% 40%'),
     insurance: photo('insurance-consult', '50% 35%'),
   },
+  /** Portrait photos for the inner page heroes (a 4:5 card); `position` keeps the faces in that card. */
+  heroes: {
+    credits: photo('hero-credits', '50% 50%'),
+    property: photo('hero-property', '50% 50%'),
+    insurance: photo('hero-insurance', '50% 70%'),
+  },
   /** Primary market: a new-build facade; secondary market: an older tenement. */
   propertyTypes: ['/images/facade-white.webp', '/images/tenement.webp'],
   pages: {
-    mortgage: photo('mortgage-meeting', '50% 10%'),
-    refinancing: photo('refinancing-review', '50% 15%'),
-    noDeposit: photo('family-credit', '50% 22%'),
-    cash: photo('cash-laptop', '50% 25%'),
-    consolidation: photo('consolidation-docs', '50% 25%'),
-    business: photo('business-signing', '50% 20%'),
-    leasing: photo('leasing-folder', '50% 25%'),
+    mortgage: photo('hero-mortgage', '50% 30%'),
+    refinancing: photo('hero-refinancing', '50% 20%'),
+    noDeposit: photo('hero-family-credit', '50% 60%'),
+    cash: photo('hero-cash', '50% 30%'),
+    consolidation: photo('hero-consolidation', '50% 40%'),
+    business: photo('hero-business', '50% 30%'),
+    leasing: photo('hero-leasing', '50% 50%'),
   } satisfies Record<ServiceKey, Photo>,
   cases: {
     ilawa: { src: '/images/case-ilawa.webp', position: '80% 60%' },
@@ -64,9 +70,9 @@ export function applyMedia(c: SiteContent): SiteContent {
   const copy = structuredClone(c)
   stock(copy.home.hero.image, MEDIA.hero)
   for (const key of ['credit', 'property', 'insurance'] as const) stock(copy.home.services[key].image, MEDIA.services[key])
-  stock(copy.pages.credits.image, MEDIA.services.credit)
-  stock(copy.pages.property.image, MEDIA.services.property)
-  stock(copy.pages.insurance.image, MEDIA.services.insurance)
+  stock(copy.pages.credits.image, MEDIA.heroes.credits)
+  stock(copy.pages.property.image, MEDIA.heroes.property)
+  stock(copy.pages.insurance.image, MEDIA.heroes.insurance)
   for (const key of Object.keys(MEDIA.pages) as ServiceKey[]) stock(copy.pages.services[key].image, MEDIA.pages[key])
   for (const item of copy.cases) {
     const img = MEDIA.cases[item.id]
