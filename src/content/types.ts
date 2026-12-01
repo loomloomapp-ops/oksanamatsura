@@ -132,7 +132,8 @@ export type SiteContent = {
   home: {
     hero: HeroCopy & { experience: string; caption: string; captionRole: string }
     trust: Stat[]
-    services: Heading & Record<'credit' | 'property' | 'insurance', { title: string; text: string; items: string[]; image: ImageSlot }>
+    /** Each item is a chip that links to the page about it. */
+    services: Heading & Record<'credit' | 'property' | 'insurance', { title: string; text: string; items: { label: string; page: StaticKey }[]; image: ImageSlot }>
     advantages: Heading & { items: Item[] }
     creditCheck: Heading
     team: Heading

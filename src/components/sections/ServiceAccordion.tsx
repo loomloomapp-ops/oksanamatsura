@@ -7,7 +7,7 @@ import { ImageWrapper } from '@/components/ui/ImageWrapper'
 import { TapHint } from '@/components/ui/TapHint'
 import type { ImageSlot } from '@/content/types'
 
-export type ServiceRow = { icon: ReactNode; title: string; text: string; items: string[]; image: ImageSlot; to: string; more: string }
+export type ServiceRow = { icon: ReactNode; title: string; text: string; items: { label: string; to: string }[]; image: ImageSlot; to: string; more: string }
 
 /**
  * On phones every row starts closed and a hand taps the first plus. From 1024px the first service opens on load,
@@ -51,7 +51,9 @@ export function ServiceAccordion({ rows }: { rows: ServiceRow[] }) {
                     <p className="max-w-[52ch] text-muted">{row.text}</p>
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {row.items.map((it) => (
-                        <li key={it} className="tag"><Plus size={14} className="flex-none" />{it}</li>
+                        <li key={it.label}>
+                          <Link href={it.to} className="tag tag--link">{it.label}<Arrow size={13} className="flex-none" /></Link>
+                        </li>
                       ))}
                     </ul>
                     <Link href={row.to} className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium">

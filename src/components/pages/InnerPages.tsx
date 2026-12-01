@@ -138,7 +138,7 @@ export function PropertyPage({ locale, c }: P) {
 export function InsurancePage({ locale, c }: P) {
   const p = c.pages.insurance
   // Until insurance-specific steps are supplied, this uses only steps already approved elsewhere on the site.
-  const generalSteps = [c.home.process.steps[0], { title: p.help.eyebrow, text: p.help.text }, c.home.process.steps[5]]
+  const generalSteps = [c.home.process.steps[0], { title: p.help.eyebrow, text: p.help.text }, c.home.process.steps[3]]
   return (
     <>
       <Hero locale={locale} c={c} copy={p} />

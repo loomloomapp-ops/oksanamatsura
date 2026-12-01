@@ -90,7 +90,7 @@ export const QUIZ_STEPS: { fields: string[]; title?: Text }[] = [
   { fields: ['deposit'] },
   { fields: ['timing'] },
   { fields: ['name', 'phone', 'city'], title: { pl: 'Jak możemy się z Tobą skontaktować?', ua: 'Як з вами зв’язатися?', ru: 'Как с вами связаться?' } },
-  { fields: ['preferredTime', 'marketing'], title: { pl: 'Kiedy możemy porozmawiać?', ua: 'Коли вам зручно поговорити?', ru: 'Когда вам удобно поговорить?' } },
+  { fields: ['preferredTime', 'marketing'], title: { pl: 'Podaj dogodny termin i godzinę konsultacji', ua: 'Вкажіть зручний час та дату для консультації', ru: 'Укажите удобное время и дату для консультации' } },
 ]
 
 export const FORMS: Record<LeadKind, FieldConfig[]> = {

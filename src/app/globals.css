@@ -448,6 +448,30 @@
     line-height: 1.35;
   }
 
+  /* A tag that leads somewhere: a thin outline and an arrow, and it fills brown on hover. */
+  .tag--link {
+    min-height: 36px;
+    padding: 6px 12px 6px 14px;
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+    color: var(--color-primary);
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+
+  .tag--link svg {
+    transition: transform 0.45s var(--ease);
+  }
+
+  .tag--link:hover,
+  .tag--link:focus-visible {
+    background: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: none;
+  }
+
+  .tag--link:hover svg {
+    transform: rotate(45deg);
+  }
+
   /* Cards: white on the tinted page, no borders. */
   .card {
     border-radius: var(--radius-card);

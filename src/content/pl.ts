@@ -64,12 +64,10 @@ const FAQ = {
 }
 
 const steps = [
-  { title: 'Analiza sytuacji', text: 'Analizujemy Twoją sytuację i wyjaśniamy kolejne kroki.' },
-  { title: 'Porównanie banków', text: 'Porównujemy dostępne oferty i wyjaśniamy warunki kredytowania.' },
-  { title: 'Przygotowanie dokumentów', text: 'Pomagamy przygotować dokumenty z uwzględnieniem Twoich dochodów i zatrudnienia.' },
-  { title: 'Obsługa kredytu', text: 'Pomagamy przejść wszystkie etapy uzyskania kredytu.' },
-  { title: 'Dobór nieruchomości', text: 'Dobór i weryfikacja nieruchomości, negocjacje i wsparcie przy transakcji — z uwzględnieniem Twojego budżetu i możliwości kredytowych.' },
-  { title: 'Ubezpieczenie', text: 'Pomagamy w ubezpieczeniu nieruchomości, życia, samochodu i w innych rodzajach ubezpieczeń.' },
+  { title: 'Konsultacja i analiza sytuacji', text: 'Omawiamy Twoje potrzeby, budżet i możliwości oraz wyjaśniamy kolejne kroki.' },
+  { title: 'Dobór i porównanie ofert', text: 'Analizujemy dostępne warianty, wyjaśniamy warunki i koszty oraz pomagamy wybrać odpowiednie rozwiązanie.' },
+  { title: 'Przygotowanie dokumentów', text: 'Pomagamy zebrać i sprawdzić potrzebne dokumenty z uwzględnieniem właśnie Twojej sytuacji.' },
+  { title: 'Wsparcie w procesie', text: 'Koordynujemy wszystkie kolejne etapy: od rozpatrzenia wniosku kredytowego po finalizację zakupu nieruchomości lub zawarcie polisy — w zależności od wybranej usługi.' },
 ]
 
 export const pl: SiteContent = {
@@ -120,7 +118,7 @@ export const pl: SiteContent = {
     consentRequired: 'Wymagana jest Twoja zgoda',
     quiz: { next: 'Dalej', back: 'Wstecz', step: 'Krok {n} / {total}' },
     questionnaire: {
-      intro: 'Wypełnij formularz, aby otrzymać wstępną analizę swojej sytuacji i dobrać najkorzystniejsze warunki kredytowania. Po rozpatrzeniu zgłoszenia nasz ekspert wkrótce skontaktuje się z Tobą, aby umówić konsultację.',
+      intro: 'Wypełnij formularz, aby otrzymać wstępną analizę swojej sytuacji i dobrać najkorzystniejsze warunki kredytowania. Nasz ekspert wkrótce skontaktuje się z Tobą, aby umówić konsultację.',
       consentBefore: 'Zapoznałem(-am) się z',
       consentLink: 'Polityką prywatności',
       consentAfter: 'oraz informacją o przetwarzaniu danych osobowych i wyrażam zgodę na przetwarzanie moich danych osobowych przez IBUD MAX Sp. z o.o. w celu przeprowadzenia konsultacji kredytowej, analizy zdolności kredytowej i dalszego kontaktu w sprawie mojego zapytania',
@@ -148,8 +146,8 @@ export const pl: SiteContent = {
   home: {
     hero: {
       eyebrow: 'Kredyty hipoteczne w całej Polsce',
-      title: 'Kredyty, nieruchomości i ubezpieczenia w jednym miejscu',
-      lead: 'Pomożemy uzyskać najkorzystniejsze dostępne dla Ciebie warunki kredytowania, w razie potrzeby dobrać nieruchomość i przejść cały proces zakupu — od pierwszej konsultacji po odbiór kluczy',
+      title: 'Wszystkie rodzaje kredytów, kredyt hipoteczny, nieruchomości i ubezpieczenia',
+      lead: 'Pomożemy uzyskać najkorzystniejsze dla Ciebie warunki kredytowania, dobrać nieruchomość i przejść cały proces zakupu — od pierwszej konsultacji po odbiór kluczy',
       experience: '9 lat doświadczenia w kredytach · 1000+ zadowolonych klientów',
       caption: 'Oksana Matsura',
       captionRole: 'Ekspert finansowy',
@@ -163,45 +161,45 @@ export const pl: SiteContent = {
     ],
     services: {
       eyebrow: 'Z czym pomagamy',
-      h2: 'Jeden zespół — wszystkie rozwiązania w jednym miejscu',
-      lead: 'Pomagamy w finansowaniu, doborze nieruchomości i ubezpieczeniach',
+      h2: 'Jeden zespół — kompleksowa usługa',
+      lead: 'Od doboru kredytu i nieruchomości po zawarcie ubezpieczenia. Nie musisz samodzielnie szukać osobnych specjalistów — zapewniamy wsparcie na każdym etapie.',
       credit: {
         title: 'Kredyty',
-        text: 'Porównujemy dostępne oferty i wyjaśniamy warunki kredytowania.',
-        items: ['Kredyt hipoteczny', 'Kredyty gotówkowe', 'Refinansowanie', 'Konsolidacja', 'Kredyt dla firm', 'Leasing', 'Kredyt bez wkładu własnego w ramach odpowiedniego programu'],
+        text: 'Dobieramy finansowanie indywidualnie do Twojej sytuacji, porównujemy dostępne oferty banków i wspieramy w uzyskaniu kredytu na wszystkich etapach.',
+        items: [{ label: 'Kredyt hipoteczny', page: 'mortgage' }, { label: 'Kredyty gotówkowe', page: 'cash' }, { label: 'Refinansowanie', page: 'refinancing' }, { label: 'Konsolidacja', page: 'consolidation' }, { label: 'Kredyt dla firm', page: 'otherCredit' }, { label: 'Leasing', page: 'otherCredit' }, { label: 'Kredyt bez wkładu własnego w ramach odpowiedniego programu', page: 'otherCredit' }],
         image: { alt: 'Zdjęcie do kierunku „Kredyty”' },
       },
       property: {
         title: 'Nieruchomości',
-        text: 'Dobór i weryfikacja nieruchomości, negocjacje i wsparcie przy transakcji.',
-        items: ['Rynek pierwotny', 'Rynek wtórny', 'Dobór', 'Weryfikacja', 'Wsparcie przy transakcji'],
+        text: 'Pomagamy znaleźć nieruchomość zgodną z Twoimi oczekiwaniami i budżetem, organizujemy oglądanie, weryfikujemy dokumenty i wspieramy zakup aż do odbioru kluczy.',
+        items: [{ label: 'Rynek pierwotny', page: 'property' }, { label: 'Rynek wtórny', page: 'property' }, { label: 'Dobór', page: 'property' }, { label: 'Weryfikacja', page: 'property' }, { label: 'Wsparcie przy transakcji', page: 'property' }],
         image: { alt: 'Zdjęcie do kierunku „Nieruchomości”' },
       },
       insurance: {
         title: 'Ubezpieczenia',
-        text: 'Wyjaśniamy różnice między produktami ubezpieczeniowymi prostym językiem.',
-        items: ['Nieruchomość', 'Życie', 'Samochód', 'Inne rodzaje'],
+        text: 'Pomagamy dobrać ubezpieczenie dopasowane do Twoich potrzeb. Porównujemy warunki, zakres ochrony i koszt.',
+        items: [{ label: 'Nieruchomość', page: 'insurance' }, { label: 'Życie', page: 'insurance' }, { label: 'Samochód', page: 'insurance' }, { label: 'Inne rodzaje', page: 'insurance' }],
         image: { alt: 'Zdjęcie do kierunku „Ubezpieczenia”' },
       },
     },
     advantages: {
       eyebrow: 'Dlaczego warto z ekspertem kredytowym',
-      h2: 'Dlaczego klienci powierzają nam swoje decyzje finansowe',
+      h2: 'Co zyskujesz, korzystając z naszej pomocy',
       items: [
         { title: 'Doświadczenie w pracy z obcokrajowcami', text: 'Znamy wszystkie niuanse kredytowania obcokrajowców w Polsce. Dobieramy rozwiązania z uwzględnieniem Twoich dochodów, formy zatrudnienia i dokumentów.' },
         { title: 'Oferty różnych banków w jednym miejscu', text: 'Porównujemy dostępne oferty kredytowe, wyjaśniamy warunki i koszty. Pomagamy wybrać najkorzystniejszy wariant dopasowany do Twoich potrzeb i możliwości finansowych.' },
         { title: 'Wsparcie na każdym etapie', text: 'Pełne wsparcie w całym procesie.' },
-        { title: 'Kompleksowa usługa', text: 'Kredyty, nieruchomości i ubezpieczenia w jednym miejscu — od pierwszej konsultacji po odbiór kluczy.' },
-        { title: 'Bezpłatna konsultacja kredytowa', text: 'Analizujemy Twoją sytuację, oceniamy możliwości finansowania i wyjaśniamy kolejne kroki. Konsultacja i wsparcie przy kredycie hipotecznym są dla klienta bezpłatne.' },
+        { title: 'Kompleksowa usługa', text: 'Kredyty, dobór i weryfikacja nieruchomości, ubezpieczenia. Pomagamy zorganizować cały proces — od pierwszej konsultacji po odbiór kluczy.' },
+        { title: 'Bezpłatna konsultacja', text: 'Przeanalizujemy Twoją sytuację, wyjaśnimy dostępne możliwości kredytowania i określimy, od czego warto zacząć.' },
       ],
     },
     creditCheck: {
       eyebrow: 'Kalkulator kredytowy',
-      h2: 'Planujesz zakup mieszkania w Polsce?',
-      lead: 'Sprawdź swoją zdolność kredytową i dowiedz się, na jaką kwotę kredytu hipotecznego możesz liczyć',
+      h2: 'Na jaką kwotę kredytu hipotecznego możesz liczyć?',
+      lead: 'Otrzymaj wstępne wyliczenie kwoty kredytu i miesięcznej raty',
     },
     team: { eyebrow: 'Zespół', h2: 'Profesjonaliści, którym można zaufać' },
-    process: { eyebrow: 'Jak przebiega współpraca', h2: 'Od pierwszej konsultacji po odbiór kluczy', steps },
+    process: { eyebrow: 'Jak pracujemy', h2: 'Od pierwszej konsultacji po finalizację — wspieramy Cię na każdym etapie', steps },
     about: {
       eyebrow: 'O ekspercie kredytowym',
       h2: 'Znamy tę drogę z własnego doświadczenia',
@@ -212,7 +210,7 @@ export const pl: SiteContent = {
       ],
       image: { alt: 'Zdjęcie biura w Łodzi' },
     },
-    cases: { eyebrow: 'Realizacje', h2: 'Prawdziwe historie. Prawdziwe rezultaty' },
+    cases: { eyebrow: 'Historie naszych klientów', h2: 'Prawdziwe historie. Prawdziwe rezultaty' },
     reviews: { eyebrow: 'Opinie klientów', h2: 'Zaufanie potwierdzone doświadczeniem klientów', items: [] },
     faq: {
       eyebrow: 'FAQ',
@@ -319,8 +317,8 @@ export const pl: SiteContent = {
     { id: 'zlecenie', category: 'credits', title: 'Kredyt na umowę zlecenie', excerpt: null, date: null, author: null, cover: { alt: 'Okładka artykułu' }, body: null, faq: [] },
     { id: 'income', category: 'mortgage', title: 'Jaki dochód jest potrzebny do kredytu hipotecznego?', excerpt: null, date: null, author: null, cover: { alt: 'Okładka artykułu' }, body: null, faq: [] },
   ],
-  calculator: { title: 'Kalkulator zdolności kredytowej', household: 'Przychody i koszty gospodarstwa domowego', income: 'Dochód netto', otherLoans: 'Suma rat innych kredytów', limits: 'Limity na kontach, w bankach', people: 'Ilość osób w gospodarstwie domowym', planned: 'Planowany kredyt hipoteczny', term: 'Okres spłaty', years: 'lat', rate: 'Oprocentowanie', result: 'Szacunkowa zdolność kredytowa', payment: 'Szacunkowa rata miesięczna', note: 'Wynik ma charakter orientacyjny. Ostateczną decyzję o udzieleniu kredytu podejmuje bank.' },
-  cta: { h2: 'Zacznijmy od bezpłatnej konsultacji', lead: 'Analizujemy sytuację i wyjaśniamy kolejne kroki' },
+  calculator: { title: 'Kalkulator zdolności kredytowej', household: 'Przychody i koszty gospodarstwa domowego', income: 'Dochód netto', otherLoans: 'Suma rat innych kredytów', limits: 'Limity na kontach, w bankach', people: 'Ilość osób w gospodarstwie domowym', planned: 'Planowany kredyt hipoteczny', term: 'Okres kredytowania', years: 'lat', rate: 'Oprocentowanie', result: 'Szacunkowa zdolność kredytowa', payment: 'Szacunkowa rata miesięczna', note: 'Wyliczenie ma charakter orientacyjny. Faktyczna kwota kredytu i warunki finansowania zależą od wymagań banku i indywidualnej oceny Twojej zdolności kredytowej.' },
+  cta: { h2: 'Działamy w całej Polsce', lead: 'Analizujemy sytuację i wyjaśniamy kolejne kroki' },
   pages: {
     credits: {
       eyebrow: 'Kredyty',
@@ -342,7 +340,7 @@ export const pl: SiteContent = {
     },
     serviceSections: {
       about: 'O usłudze',
-      benefits: { eyebrow: 'Zalety', h2: 'Dlaczego klienci powierzają nam swoje decyzje finansowe' },
+      benefits: { eyebrow: 'Zalety', h2: 'Co zyskujesz, korzystając z naszej pomocy' },
       process: { eyebrow: 'Proces', h2: 'Jak przebiega uzyskanie kredytu' },
       faq: { eyebrow: 'FAQ', h2: 'Najczęstsze pytania' },
     },
@@ -354,7 +352,7 @@ export const pl: SiteContent = {
       image: { alt: 'Zdjęcie do strony „Nieruchomości”' },
       types: { eyebrow: 'Rynki', h2: 'Z jakimi nieruchomościami pracujemy', items: [{ title: 'Rynek pierwotny' }, { title: 'Rynek wtórny' }] },
       services: { eyebrow: 'Usługi', h2: 'Nasze usługi', items: [{ title: 'Rynek pierwotny', text: null }, { title: 'Rynek wtórny', text: null }, { title: 'Dobór nieruchomości', text: null }, { title: 'Organizacja oglądania', text: null }, { title: 'Weryfikacja dokumentów', text: null }, { title: 'Negocjacje', text: null }, { title: 'Wsparcie przy transakcji', text: null }] },
-      benefits: { eyebrow: 'Zalety', h2: 'Dlaczego klienci powierzają nam swoje decyzje finansowe' },
+      benefits: { eyebrow: 'Zalety', h2: 'Co zyskujesz, korzystając z naszej pomocy' },
       process: { eyebrow: 'Proces', h2: 'Przebieg współpracy', steps: [{ title: 'Dobór nieruchomości' }, { title: 'Organizacja oglądania' }, { title: 'Weryfikacja dokumentów' }, { title: 'Negocjacje' }, { title: 'Wsparcie przy transakcji' }] },
       combo: { eyebrow: 'Nieruchomości', h2: 'Kredyt + nieruchomość', text: 'Nie musisz szukać różnych specjalistów. Jeden zespół pomaga przejść drogę od pierwszej konsultacji po odbiór kluczy' },
       cases: { eyebrow: 'Realizacje', h2: 'Prawdziwe historie. Prawdziwe rezultaty' },
@@ -367,7 +365,7 @@ export const pl: SiteContent = {
       image: { alt: 'Zdjęcie do strony „Ubezpieczenia”' },
       types: { eyebrow: 'Rodzaje', h2: 'Rodzaje ubezpieczeń', items: [{ title: 'Ubezpieczenie mieszkania lub domu', text: 'Dobieramy polisę z uwzględnieniem tego, co dokładnie chcesz chronić — samą nieruchomość, wykończenie, meble czy sprzęt. Na przykład, jeśli obawiasz się zalania, wyjaśnimy, jaka ochrona zadziała przy uszkodzeniu Twojego mieszkania, a jaka — gdy ucierpi mieszkanie sąsiadów. Jeśli nieruchomość jest kupiona na kredyt hipoteczny, sprawdzimy, czy polisa spełnia wymagania Twojego banku.' }, { title: 'Ubezpieczenie na życie', text: 'Jeśli od Twoich dochodów zależy rodzina albo spłacasz kredyt hipoteczny, pomożemy określić, jaka suma ubezpieczenia odpowiada Twoim potrzebom. Wyjaśnimy, komu i na jakich warunkach przysługuje wypłata. Jeśli zależy Ci na dodatkowej ochronie na wypadek poważnej choroby lub utraty zdolności do pracy, sprawdzimy, które warianty ją przewidują.' }, { title: 'Ubezpieczenie samochodu', text: 'Pomożemy dobrać polisę z uwzględnieniem tego, jak korzystasz z samochodu. Wyjaśnimy różnicę między OC — ochroną na wypadek szkód wyrządzonych innym, AC — ochroną Twojego samochodu, i Assistance — pomocą w podróży. Jeśli często jeździsz za granicę, sprawdzimy, w których krajach działa polisa i na jaką pomoc możesz liczyć w razie awarii lub wypadku.' }, { title: 'Inne rodzaje', text: null }] },
       help: { eyebrow: 'Wybór', h2: 'Jak pomagamy w wyborze', text: 'Przed zawarciem umowy wyjaśniamy, w jakich sytuacjach działa ochrona, na jaką kwotę możesz liczyć i czego polisa nie obejmuje' },
-      benefits: { eyebrow: 'Zalety', h2: 'Dlaczego klienci powierzają nam swoje decyzje finansowe' },
+      benefits: { eyebrow: 'Zalety', h2: 'Co zyskujesz, korzystając z naszej pomocy' },
       process: { eyebrow: 'Proces', h2: 'Przebieg zawarcia ubezpieczenia' },
       faq: { eyebrow: 'FAQ', h2: 'Najczęstsze pytania', items: [FAQ.insBank, FAQ.insPrice, FAQ.insReview] },
     },

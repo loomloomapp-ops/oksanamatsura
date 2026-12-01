@@ -37,10 +37,13 @@ export const TrustBar = ({ items }: { items: Stat[] }) => (
 export function ServicesBento({ locale, c }: P) {
   const s = c.home.services
   const rows = [
-    { icon: <Bank size={20} />, ...s.credit, to: href(locale, { key: 'credits' }), more: c.ui.more },
-    { icon: <Home size={20} />, ...s.property, to: href(locale, { key: 'property' }), more: c.ui.more },
-    { icon: <Shield size={20} />, ...s.insurance, to: href(locale, { key: 'insurance' }), more: c.ui.more },
-  ]
+    { icon: <Bank size={20} />, block: s.credit, key: 'credits' as const },
+    { icon: <Home size={20} />, block: s.property, key: 'property' as const },
+    { icon: <Shield size={20} />, block: s.insurance, key: 'insurance' as const },
+  ].map(({ icon, block, key }) => ({
+    icon, ...block, to: href(locale, { key }), more: c.ui.more,
+    items: block.items.map((it) => ({ label: it.label, to: href(locale, { key: it.page }) })),
+  }))
   return (
     <Section>
       <SectionHeader eyebrow={s.eyebrow} h2={s.h2} lead={s.lead} />
