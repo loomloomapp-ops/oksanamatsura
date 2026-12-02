@@ -30,7 +30,7 @@ Oksana Matsura (`web-oksana/gotowe`):
 
 ## Other images
 
-- `hero-interior.webp`: home hero still life.
+- `hero-team.webp`: home hero, supplied by the user on 2026-12-02 (`Downloads/IMG_6568.JPG`, the credit team in the studio, 2400×1600). The plain backdrop was extended 900px to the left (continuing the edge's colour and grain) and 408px of empty backdrop trimmed on the right, so the team stands clear of the title; people and colours are untouched.
 - `facade-white.webp`: https://commons.wikimedia.org/wiki/File:Modern_residential_facade_(Unsplash).jpg (CC0), property page, primary market.
 - `tenement.webp`: https://commons.wikimedia.org/wiki/File:Nizami_Street,_Baku_-_Nizami8280.jpg (CC0), property page, secondary market.
 - `process-keys.webp`: supplied by the user on 2026-11-10 (`Assets/85374019-C052-45DA-BF90-209AEB0280AC.png`), used in the process block; licence to be confirmed.

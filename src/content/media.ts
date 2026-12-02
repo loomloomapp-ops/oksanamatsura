@@ -8,11 +8,12 @@ const photo = (name: string, position: string): Photo => ({ src: `/images/${name
  * Photographs shared by all languages. Replace a path here to change it everywhere.
  * Page heroes, home directions, contact and article covers use the client's own photo shoots (the credit team, the property agency
  * and Oksana's personal shoot), see docs/image-credits.md.
- * The home hero, the process block and the property market tiles keep their earlier images.
+ * The process block and the property market tiles keep their earlier images.
  * Portraits are the client's own photos (`portraits`). Case images are illustrations supplied by the user.
  */
 export const MEDIA = {
-  hero: '/images/hero-interior.webp',
+  /** The credit team in the studio; the backdrop is extended on the left so the title sits on the empty wall. */
+  hero: '/images/hero-team.webp',
   process: '/images/process-keys.webp',
   /** The three directions on the home page (landscape shots for the 4:3 cards). */
   services: {
