@@ -12,7 +12,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 const staticExport = process.env.STATIC_EXPORT === '1'
 
 /** The widths cut for every photo in the static build; the loader only ever asks for one of these. */
-export const STATIC_WIDTHS = { device: [640, 828, 1080, 1280, 1600, 1920, 2560], image: [96, 160, 256, 384] }
+export const STATIC_WIDTHS = { device: [640, 828, 1080, 1280, 1600, 1920, 2560, 3840], image: [96, 160, 256, 384] }
 
 const nextConfig: NextConfig = staticExport
   ? {

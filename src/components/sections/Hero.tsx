@@ -52,10 +52,14 @@ export function HomeHero({ locale, c, after }: { locale: Locale; c: SiteContent;
             <Button href={links.check} variant="ghost">{c.ui.check}</Button>
           </div>
           <ul className="stage__chips enter" style={delay(4)}>
-            {CHIPS.map((key) => (
-              <li key={key}>
-                <Link href={href(locale, { key })} className="stage-chip"><Plus size={11} />{c.serviceNames[key]}</Link>
-              </li>
+            {CHIPS.map((key, i) => (
+              <Fragment key={key}>
+                {/* Three chips on the first row, the cash loan opens the second one. */}
+                {i === 3 && <li className="stage__chips-break" role="presentation" />}
+                <li>
+                  <Link href={href(locale, { key })} className="stage-chip"><Plus size={11} />{c.serviceNames[key]}</Link>
+                </li>
+              </Fragment>
             ))}
           </ul>
         </div>

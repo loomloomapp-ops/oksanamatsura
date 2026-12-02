@@ -30,7 +30,7 @@ Oksana Matsura (`web-oksana/gotowe`):
 
 ## Other images
 
-- `hero-team.webp`: home hero, supplied by the user on 2026-12-02 (`Downloads/IMG_6568.JPG`, the credit team in the studio, 2400×1600). Empty backdrop trimmed on the right (to 1880px) and floor at the bottom (to 1560px), and the plain backdrop extended 1162px to the left (continuing the edge's colour and grain), so the team fills the right half of the banner beside the title; people and colours are untouched.
+- `hero-team.webp`: home hero. The user supplied `Downloads/IMG_6568.JPG` (2400×1600) on 2026-12-02; it is DSC06127 (credit team) widened, so the banner is built from the full-size DSC06127 (`Assets/найновіше /…/Кредитні експерти/DSC06127.jpg`, 4672×7008) with the same framing and the colour matched to IMG_6568: empty backdrop extended to the left (continuing the edge's colour and grain), saved at 3840×1969, WebP 95. People are untouched.
 - `facade-white.webp`: https://commons.wikimedia.org/wiki/File:Modern_residential_facade_(Unsplash).jpg (CC0), property page, primary market.
 - `tenement.webp`: https://commons.wikimedia.org/wiki/File:Nizami_Street,_Baku_-_Nizami8280.jpg (CC0), property page, secondary market.
 - `process-keys.webp`: supplied by the user on 2026-11-10 (`Assets/85374019-C052-45DA-BF90-209AEB0280AC.png`), used in the process block; licence to be confirmed.

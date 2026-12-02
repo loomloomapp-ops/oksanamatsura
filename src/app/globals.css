@@ -1231,18 +1231,38 @@
       border-radius: 0;
     }
 
-    /* The brown sits only behind the white copy on the left; the team on the right keeps its natural colour. */
+    /* The brown sits behind the white copy on the left and eases out over a third of the width; the team keeps its natural colour. */
     .stage__photo::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(56, 31, 26, 0.84) 0%, rgba(56, 31, 26, 0.74) 36%, rgba(56, 31, 26, 0) 54%);
+      background: linear-gradient(
+        90deg,
+        rgba(56, 31, 26, 0.86) 0%,
+        rgba(56, 31, 26, 0.82) 22%,
+        rgba(56, 31, 26, 0.7) 32%,
+        rgba(56, 31, 26, 0.5) 40%,
+        rgba(56, 31, 26, 0.3) 47%,
+        rgba(56, 31, 26, 0.14) 54%,
+        rgba(56, 31, 26, 0.05) 60%,
+        rgba(56, 31, 26, 0) 66%
+      );
     }
 
     /* On a narrow banner the copy takes a larger share of the width. */
     @media (max-width: 1279px) {
       .stage__photo::after {
-        background: linear-gradient(90deg, rgba(56, 31, 26, 0.84) 0%, rgba(56, 31, 26, 0.74) 46%, rgba(56, 31, 26, 0) 66%);
+        background: linear-gradient(
+          90deg,
+          rgba(56, 31, 26, 0.86) 0%,
+          rgba(56, 31, 26, 0.82) 30%,
+          rgba(56, 31, 26, 0.7) 40%,
+          rgba(56, 31, 26, 0.5) 48%,
+          rgba(56, 31, 26, 0.3) 55%,
+          rgba(56, 31, 26, 0.14) 62%,
+          rgba(56, 31, 26, 0.05) 68%,
+          rgba(56, 31, 26, 0) 74%
+        );
       }
     }
 
@@ -1258,6 +1278,8 @@
       margin-top: 20px;
       text-wrap: balance;
       color: var(--color-white);
+      /* Keeps the line readable where it reaches the photo. */
+      text-shadow: 0 1px 14px rgba(56, 31, 26, 0.55);
     }
 
     .stage__cards {
@@ -1279,6 +1301,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
+    }
+
+    .stage__chips-break {
+      flex-basis: 100%;
+      height: 0;
     }
 
     .stage-chip {

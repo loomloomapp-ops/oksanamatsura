@@ -66,7 +66,7 @@ await Promise.all(images.map(async (file) => {
   for (const w of widths) {
     const dest = path.join(out, '_img', String(w), rel)
     mkdirSync(path.dirname(dest), { recursive: true })
-    await sharp(file).rotate().resize({ width: Math.min(w, original), withoutEnlargement: true }).webp({ quality: 86, effort: 5 }).toFile(dest)
+    await sharp(file).rotate().resize({ width: Math.min(w, original), withoutEnlargement: true }).webp({ quality: 92, effort: 5 }).toFile(dest)
     count++
   }
 }))
