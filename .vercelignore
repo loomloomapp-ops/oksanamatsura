@@ -3,3 +3,4 @@ backup-*.tar.gz
 .env
 .env.local
 *.tsbuildinfo
+out

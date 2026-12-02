@@ -15,6 +15,8 @@ npm run dev         # development server
 npm run build       # production build, renders all locales statically
 npm run start       # serve the production build
 npm run typecheck   # tsc --noEmit
+npm run build:static  # plain HTML in out/ for the Hostinger hosting
+scripts/deploy-hostinger.sh  # uploads out/ over SSH (HOSTINGER_SSH=user@host)
 ```
 
 There is no test suite or linter. Port 3100 on this machine is often used by another project.
@@ -40,6 +42,10 @@ The URL and label for Ukrainian are `ua`, but its ISO code (`lang`, `hreflang`) 
 **Page structure** follows the client's scheme: each section list is in `HomePage` and `InnerPages`. Credit, property and insurance pages end with `ConsultForm`, and the home page has no CTA before the footer.
 
 **Forms.** Every link to the consultation form (`ctaLinks(locale).consult`) opens `ConsultModal`, a native `<dialog>` mounted once in the page shell, except on the contact page itself; without JavaScript the links still reach the form there. `src/lib/forms.ts` holds the field config and builds the same Zod schema for the client and for `api/lead`. The site has one form, the client's Google Form questionnaire (`QUESTIONNAIRE`), as the client asked, shown as a quiz (`LeadForm`, steps in `QUIZ_STEPS`): one question per step with a progress line, single choices first, then contacts, then preferred time and consent. A choice made with a pointer moves on by itself; keyboard users press Next. A link with `?ekspert=<id>` opens the pop-up with that expert's photo (or monogram), name and role, restarts the quiz, and the lead carries the expert: a sheet column after the page, the email subject, and an optional copy to the expert through `LEAD_EMAIL_EXPERTS`. The kind only records where it was sent: `booking` is the pop-up, `consultation` the form on a page (end of the credit, property and insurance pages, contact page). The mortgage block embeds no form: its button (`getConsult`) opens the pop-up, inside the result card when the calculator is shown, otherwise on a dark CTA panel. Radio questions render as pills, the optional marketing consent is a `checkbox` field, and the sheet stores the Polish option label. The consent text names the data controller, IBUD MAX Sp. z o.o. Financial answers are marked `sensitive` to keep them out of the notification email. Leads go to Google Sheets and to `LEAD_EMAIL_TO`. `src/lib/leads.ts` writes to Google Sheets and sends through Resend (see `.env.example`). The simple sheet route is an Apps Script web app bound to the client's sheet (`docs/google-sheet-apps-script.gs`, steps in `docs/google-sheet-setup.md`, env `GOOGLE_SHEET_WEBHOOK` and `GOOGLE_SHEET_SECRET`): every lead lands on "Wszystkie zgłoszenia" and, when booked with an expert, on that expert's own tab. In production the API returns 503 rather than a false success when neither is configured.
+
+## Hosting
+
+The site runs in two places. Vercel (oksanamatsura.vercel.app) builds the regular Next app; a git push does not deploy, `vercel --prod` does. Hostinger shared hosting (oksanamatsurakredyty.pl, SSH port 65002) has no Node, so `npm run build:static` (`scripts/build-static.mjs`) exports plain HTML with `STATIC_EXPORT=1`: it parks `src/app/api` and `src/proxy.ts` during the build, cuts every photo into WebP widths under `out/_img` for the custom loader (`src/lib/image-loader.ts`), and adds `deploy/hostinger/.htaccess` (the proxy's job: unprefixed Polish, `/pl` redirects, https, 404 at `pl/404.html` from `src/app/[locale]/404`) and `deploy/hostinger/lead.php`, the PHP twin of `api/lead`, with the questions from `forms.ts` in `api/lead-form.json`. Its secrets are in `~/domains/<domain>/lead-config.php` on the server, outside public_html (keys in `deploy/hostinger/lead-config.example.php`); with none set the form answers 503. `scripts/deploy-hostinger.sh` swaps public_html in one step and never overwrites that config.
 
 ## Design system (`src/app/globals.css`)
 

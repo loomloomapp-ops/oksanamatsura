@@ -3,6 +3,9 @@ import { getContent, isDraft } from '@/content'
 import { ALL_REFS, href, HTML_LANG, LOCALES } from '@/lib/routes'
 import { SITE } from '@/lib/site'
 
+
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const drafts = new Set(getContent('pl').articles.filter((a) => isDraft('pl', a.id)).map((a) => a.id))
   const refs = ALL_REFS.filter((r) => {
