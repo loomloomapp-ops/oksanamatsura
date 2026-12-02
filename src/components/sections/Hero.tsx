@@ -41,7 +41,8 @@ export function HomeHero({ locale, c, after }: { locale: Locale; c: SiteContent;
             ))}
           </h1>
           <div className="stage__photo">
-            {h.image.src && <Image src={h.image.src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="stage__img" />}
+            {/* Below 1024px the square card shows only the right half of the wide photo, so the file is picked at twice the screen width. */}
+            {h.image.src && <Image src={h.image.src} alt="" fill sizes="(max-width: 1023px) 200vw, 100vw" loading="eager" fetchPriority="high" className="stage__img" />}
           </div>
           <p className="stage__lead t-lead enter" style={delay(2)}>{h.lead}</p>
           <div className="stage__cards enter" style={delay(3)}>
