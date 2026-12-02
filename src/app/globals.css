@@ -1149,19 +1149,19 @@
 
     /*
      * As large as each language allows while staying on three lines: the width of the text column divided by the
-     * widest the title gets per language (measured from 360 to 430px, plus 2% for Safari). Tablets keep the clamp.
+     * largest three-line size per language (measured from 360 to 430px on 2026-12-02, plus 2% for Safari). Tablets keep the clamp.
      */
     .stage__title {
-      --title-fit: 12.85;
+      --title-fit: 13.2;
       font-size: min(clamp(1.875rem, 1.3rem + 2.5vw, 4rem), calc((100vw - 2 * var(--gutter)) / var(--title-fit)));
     }
 
     .stage__title:lang(pl) {
-      --title-fit: 11.7;
+      --title-fit: 12.6;
     }
 
     .stage__title:lang(uk) {
-      --title-fit: 11.25;
+      --title-fit: 12.45;
     }
 
     @media (max-width: 767px) {
