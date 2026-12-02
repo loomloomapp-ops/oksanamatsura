@@ -1122,39 +1122,23 @@
     width: 100%;
   }
 
-  /* Below 1024px the photo fills the whole hero as on desktop: copy and buttons on top, a short window of photo, then the cards. */
+  /*
+   * Below 1024px everything stacks on the brown surface: the title, the photo as a rounded card under it (the team on
+   * the right of the wide banner photo fills the square), then the subheading, the buttons and the direction cards.
+   */
   @media (max-width: 1023px) {
     /* The copy starts a little lower under the header. */
     .stage__inner {
-      grid-template-rows: auto auto auto 0 auto;
       padding-top: calc(var(--header-h) + var(--header-top) + 56px);
     }
 
     .stage__photo {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      aspect-ratio: auto;
-      border-radius: 0;
+      grid-row: 2;
+      aspect-ratio: 1 / 1;
     }
 
-    /* Brown behind the white copy and the buttons at the top; lower down the photo keeps its natural colour. */
-    .stage__photo::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(56, 31, 26, 0.82) 0%,
-        rgba(56, 31, 26, 0.72) 52%,
-        rgba(56, 31, 26, 0.12) 74%,
-        rgba(56, 31, 26, 0.3) 100%
-      );
-    }
-
-    /* The team stands in the right part of the wide photo. */
     .stage__img {
-      object-position: 85% 78%;
+      object-position: 100% 50%;
     }
 
     /*
@@ -1185,14 +1169,19 @@
       color: var(--color-white);
     }
 
-    /* Buttons right under the subheading, the cards after the empty row. The photo is out of the flow, so both are placed explicitly. */
-    .stage__cta {
+    .stage__lead {
       grid-row: 3;
+    }
+
+    /* Buttons right under the subheading, then the direction cards. */
+    .stage__cta {
+      grid-row: 4;
       margin-top: 4px;
     }
 
     .stage__cards {
       grid-row: 5;
+      margin-top: 8px;
     }
   }
 
