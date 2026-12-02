@@ -1123,8 +1123,8 @@
   }
 
   /*
-   * Below 1024px everything stacks on the brown surface: the title, the photo as a rounded card under it (the team on
-   * the right of the wide banner photo fills the square), then the subheading, the buttons and the direction cards.
+   * Below 1024px everything stacks on the brown surface: the centred title and subheading, the photo as a rounded card
+   * (the team on the right of the wide banner photo fills the square), then the buttons and the direction cards.
    */
   @media (max-width: 1023px) {
     /* The copy starts a little lower under the header. */
@@ -1133,8 +1133,14 @@
     }
 
     .stage__photo {
-      grid-row: 2;
+      grid-row: 3;
       aspect-ratio: 1 / 1;
+    }
+
+    /* Title and subheading centred above the photo, like the inner page heroes on phones. */
+    .stage__title,
+    .stage__lead {
+      text-align: center;
     }
 
     .stage__img {
@@ -1170,7 +1176,8 @@
     }
 
     .stage__lead {
-      grid-row: 3;
+      grid-row: 2;
+      text-wrap: balance;
     }
 
     /* Buttons right under the subheading, then the direction cards. */
